@@ -33,6 +33,7 @@ The same report can be read in a browser: an optional [web interface](#web-inter
 - [Tests](#tests)
 - [Limits](#limits)
 - [What comes next](#what-comes-next)
+- [License](#license)
 
 ---
 
@@ -770,6 +771,7 @@ leonis/
 ├── CHANGELOG.md      what each release can do
 ├── DECISIONS.md      the choices made while building it, with their reasons
 ├── STOCKTAKE.md      a description of the first version of the tool, before this work
+├── LICENSE           the MIT license
 ├── leonis            starts the tool under its name: ./leonis is python3 src/main.py
 ├── src/
 │   ├── main.py       the command line: reads the flags, calls the analysis, prints or saves the report
@@ -912,3 +914,9 @@ These run in Node.js with a stand-in for the browser (Vitest and jsdom, which th
 - 1.1: cloud sign-in logs.
 - 1.2: more Windows events and rules.
 - 1.3: more Linux lines, several files in one run, and more report outputs.
+
+---
+
+## License
+
+Leonis is released under the MIT license: you may use, change and share it, as long as the copyright notice and the license text stay with it. The full text is in [LICENSE](LICENSE).
