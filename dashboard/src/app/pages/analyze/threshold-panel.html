@@ -1,0 +1,42 @@
+<!-- <details> is the browser's own panel that opens and closes: the Tab key reaches its
+     title, and Enter or Space opens it. -->
+<details class="card" [open]="open()" (toggle)="onToggle($event)">
+  <summary>
+    <span class="title">Thresholds</span>
+    <span class="muted">{{ changedText() }}</span>
+  </summary>
+
+  <div class="body">
+    <p class="hint">The numbers that decide when a rule fires. Each is a whole number.</p>
+
+    <div class="fields">
+      @for (field of fields(); track field.name) {
+        <div class="field">
+          <label [for]="'threshold-' + field.name">{{ field.label }}</label>
+          <!-- A text field, not a number field: it then holds exactly what was typed,
+               and the check is the command line's own (plain digits only). -->
+          <input
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            spellcheck="false"
+            [id]="'threshold-' + field.name"
+            [formControl]="control(field.name)"
+            [attr.aria-invalid]="control(field.name).invalid ? 'true' : null"
+            [attr.aria-describedby]="'threshold-' + field.name + '-hint threshold-' + field.name + '-error'"
+          />
+          <p class="hint" [id]="'threshold-' + field.name + '-hint'">
+            {{ field.hint }} Default: {{ defaults()[field.name] }}.
+          </p>
+          @if (control(field.name).invalid) {
+            <p class="field-error" [id]="'threshold-' + field.name + '-error'">{{ errorText(field) }}</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div>
+      <button type="button" class="button" (click)="reset()">Reset to defaults</button>
+    </div>
+  </div>
+</details>

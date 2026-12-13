@@ -1,0 +1,63 @@
+@if (store.report(); as report) {
+  <div class="page stack">
+    <header class="head">
+      <h1>Results</h1>
+      <div class="row">
+        <button type="button" class="button" (click)="download()">Download JSON</button>
+        <button type="button" class="button" (click)="newAnalysis()">New analysis</button>
+      </div>
+    </header>
+
+    <app-summary-bar [report]="report" [sourceLabel]="store.sourceLabel()" />
+
+    <!-- The line that stands in for the findings when there are none, in the command line's words. -->
+    @if (noEventsWarning()) {
+      <p class="notice notice-warning"><strong>Warning:</strong> {{ noEventsWarning() }}</p>
+    } @else if (nothingFlagged()) {
+      <p class="notice notice-good">{{ nothingFlaggedText }}</p>
+    }
+
+    @if (hasEntries()) {
+      <app-result-filters />
+    }
+    @if (hasEntries() && store.nothingShown()) {
+      <p class="notice">Nothing matches the filters. Clear them to see the whole report again.</p>
+    }
+
+    @if (store.shownSources().length > 0) {
+      <app-subject-section heading="Flagged sources" [subjects]="store.shownSources()" [unit]="report.input.unit" />
+    }
+    @if (store.shownAccounts().length > 0) {
+      <app-subject-section
+        heading="Accounts under attack"
+        [subjects]="store.shownAccounts()"
+        [unit]="report.input.unit"
+      />
+    }
+
+    @if (store.shownNearMisses().length > 0) {
+      <section class="stack section">
+        <h2>Almost flagged</h2>
+        <p class="hint">What stayed just under a threshold, the closest first. Nothing here is a finding.</p>
+        <div class="card">
+          <app-near-miss-list [nearMisses]="store.shownNearMisses()" [unit]="report.input.unit" />
+        </div>
+      </section>
+    }
+
+    @if (sweeps().length > 0) {
+      <section class="stack section">
+        <h2>Threshold sweep</h2>
+        <p class="hint">
+          How many sources (or accounts) each rule would flag at other thresholds, same time window.
+          * marks the current setting.
+        </p>
+        <div class="charts">
+          @for (entry of sweeps(); track entry[0]) {
+            <div class="card"><app-sweep-chart [rule]="entry[0]" [sweep]="entry[1]" /></div>
+          }
+        </div>
+      </section>
+    }
+  </div>
+}

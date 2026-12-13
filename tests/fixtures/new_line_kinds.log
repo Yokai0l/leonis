@@ -1,0 +1,26 @@
+# a small log with one line of every kind the readers know besides plain "Failed password" and "Accepted password"
+2026-07-10T09:00:00.000000+00:00 bastion sshd[900]: Server listening on 0.0.0.0 port 22.
+2026-07-10T09:00:05.104211+00:00 bastion sshd-session[2001]: Invalid user oracle from 203.0.113.50 port 40001
+2026-07-10T09:00:05.398120+00:00 bastion sshd-session[2001]: Connection closed by invalid user oracle 203.0.113.50 port 40001 [preauth]
+2026-07-10T09:00:09.220412+00:00 bastion sshd-session[2002]: Invalid user postgres from 203.0.113.50 port 40002
+2026-07-10T09:00:09.501733+00:00 bastion sshd-session[2002]: Disconnected from invalid user postgres 203.0.113.50 port 40002 [preauth]
+2026-07-10T09:00:13.310998+00:00 bastion sshd-session[2003]: Invalid user ubnt from 203.0.113.50 port 40003
+2026-07-10T09:00:13.612004+00:00 bastion sshd-session[2003]: Received disconnect from 203.0.113.50 port 40003:11: Bye Bye [preauth]
+Jul 10 09:10:00 web01 sshd[3001]: Invalid user admin from 198.51.100.23 port 51000
+Jul 10 09:10:02 web01 sshd[3001]: pam_unix(sshd:auth): check pass; user unknown
+Jul 10 09:10:02 web01 sshd[3001]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.23
+Jul 10 09:10:04 web01 sshd[3001]: Failed password for invalid user admin from 198.51.100.23 port 51000 ssh2
+Jul 10 09:10:12 web01 sshd[3001]: message repeated 4 times: [ Failed password for invalid user admin from 198.51.100.23 port 51000 ssh2]
+Jul 10 09:10:12 web01 sshd[3001]: error: maximum authentication attempts exceeded for invalid user admin from 198.51.100.23 port 51000 ssh2 [preauth]
+Jul 10 09:10:12 web01 sshd[3001]: Disconnecting invalid user admin 198.51.100.23 port 51000: Too many authentication failures [preauth]
+Jul 10 09:10:13 web01 sshd[3001]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.23
+2026-07-10T09:20:00.000113+00:00 bastion sshd-session[2010]: Postponed publickey for deploy from 192.0.2.10 port 42000 ssh2 [preauth]
+2026-07-10T09:20:00.100245+00:00 bastion sshd-session[2010]: Failed publickey for deploy from 192.0.2.10 port 42000 ssh2: RSA SHA256:AbCdEf0123456789
+2026-07-10T09:20:00.200377+00:00 bastion sshd-session[2010]: Failed publickey for deploy from 192.0.2.10 port 42000 ssh2: ECDSA SHA256:GhIjKl0123456789
+2026-07-10T09:20:00.300401+00:00 bastion sshd-session[2010]: Failed none for deploy from 192.0.2.10 port 42000 ssh2
+2026-07-10T09:20:00.400533+00:00 bastion sshd-session[2010]: Accepted publickey for deploy from 192.0.2.10 port 42000 ssh2: ED25519 SHA256:StUvWx0123456789
+2026-07-09T23:30:00.000000-05:00 edge01 sshd-auth[2020]: Failed password for invalid user admin from 10.0.0.5 port 22 ssh2 from 203.0.113.99 port 40100 ssh2
+{"EventID": 4625, "TimeCreated": "2026-07-10T09:40:00.1234567Z", "Computer": "DC01", "IpAddress": "198.51.100.77", "TargetUserName": "Alice", "Status": "0xc000006d", "SubStatus": "0xc0000064"}
+{"EventID": 4625, "TimeCreated": "2026-07-10T09:40:10.1234567Z", "Computer": "DC01", "IpAddress": "198.51.100.77", "TargetUserName": "Bob", "Status": "0xC000006D", "SubStatus": "0xC000006A"}
+{"EventID": 4625, "TimeCreated": "2026-07-10T09:40:20.1234567Z", "Computer": "DC01", "IpAddress": "198.51.100.77", "TargetUserName": "Carol", "Status": "0xc000006d", "SubStatus": "0xc0000064"}
+{"EventID": 4625, "TimeCreated": "2026-07-10T09:40:30.1234567Z", "Computer": "DC01", "IpAddress": "198.51.100.77", "TargetUserName": "Dave", "Status": "0xc0000234", "SubStatus": "0x0"}

@@ -1,0 +1,21 @@
+
+=== SOC ANALYSIS REPORT ===
+
+Input: 22 lines read, 22 login events
+Flagged: 0 source IPs, 0 accounts | CRITICAL 0, HIGH 0, MEDIUM 0 | almost flagged: 6
+
+[+] No suspicious activity detected.
+
+=== ALMOST FLAGGED ===
+  - Suspicious Login Success, 192.0.2.60: 2 of 3 failed logins, then a login as 'judy' on host 'win01'
+      evidence: lines 20-22 (2026-07-10 08:50:00 to 2026-07-10 08:50:15)
+  - Suspicious Login Success, 192.168.50.5: 2 of 3 failed logins, then a login as 'carol' on host 'server'
+      evidence: lines 11-13 (2026-07-10 08:21:40 to 2026-07-10 08:25:01)
+  - Brute Force, 10.1.2.3: 4 of 5 failed logins against user 'dave' on host 'win01' within 5 minutes
+      evidence: lines 14-17 (2026-07-10 08:30:00 to 2026-07-10 08:30:30)
+  - Brute Force, 203.0.113.10: 4 of 5 failed logins against user 'alice' on host 'server' within 5 minutes
+      evidence: lines 1-4 (2026-07-10 08:00:00 to 2026-07-10 08:03:45)
+  - Password Spraying, 172.16.9.9: 2 of 3 usernames tried within 5 minutes: heidi, ivan
+      evidence: lines 18-19 (2026-07-10 08:40:00 to 2026-07-10 08:40:05)
+  - Password Spraying, 198.51.100.20: 2 of 3 usernames tried within 5 minutes: erin, frank
+      evidence: lines 7-8 (2026-07-10 08:10:00 to 2026-07-10 08:12:30)

@@ -1,0 +1,82 @@
+<div class="page stack">
+  <!-- The banner of the tool, as the command line shows it in a terminal. -->
+  <app-banner />
+
+  <header class="stack intro">
+    <h1>Analyze a log</h1>
+    <p class="muted">
+      The log is analysed on this machine by the same engine as the command line. Nothing is kept:
+      the copy of an upload is gone before the report is shown.
+    </p>
+  </header>
+
+  <!-- Always there, also when empty: a screen reader only says changes of a region it already knows. -->
+  <div #messages class="stack messages">
+    <p class="status" role="status">{{ status() }}</p>
+    <app-error-banner [message]="error()" />
+    @if (!rules() && !busy()) {
+      <div><button type="button" class="button" (click)="loadRules()">Ask the API again</button></div>
+    }
+  </div>
+
+  <div class="columns">
+    <form class="stack" [formGroup]="form" (ngSubmit)="analyze()" novalidate>
+      <section class="card stack" aria-labelledby="files-heading">
+        <h2 id="files-heading">Files</h2>
+        <div class="zones">
+          <app-file-drop
+            label="Log file"
+            [hint]="logHint()"
+            [maxBytes]="rules()?.limits?.max_log_bytes ?? null"
+            [(file)]="logFile"
+          />
+          <app-file-drop
+            label="IOC list (optional)"
+            [hint]="iocHint()"
+            [maxBytes]="rules()?.limits?.max_ioc_bytes ?? null"
+            [(file)]="iocFile"
+          />
+        </div>
+      </section>
+
+      <section class="card stack" aria-labelledby="options-heading">
+        <h2 id="options-heading">Options</h2>
+        <div class="field year">
+          <label for="year">Year</label>
+          <input
+            id="year"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            formControlName="year"
+            aria-describedby="year-hint year-error"
+            [attr.aria-invalid]="form.controls.year.invalid ? 'true' : null"
+          />
+          <p class="hint" id="year-hint">
+            Classic syslog lines ("Dec 8 08:05:33") carry no year. Leave this empty for the current year.
+          </p>
+          @if (form.controls.year.invalid) {
+            <p class="field-error" id="year-error">{{ yearErrorText }}</p>
+          }
+        </div>
+        <div>
+          <label class="check"><input type="checkbox" formControlName="sweep" /> Include the threshold sweep</label>
+          <p class="hint">How many sources each rule would flag at other thresholds.</p>
+        </div>
+      </section>
+
+      @if (rules(); as loaded) {
+        <app-threshold-panel [form]="form" [defaults]="loaded.thresholds" [(open)]="thresholdsOpen" />
+      }
+
+      <div><button type="submit" class="button button-primary" [disabled]="busy()">Analyze</button></div>
+    </form>
+
+    <app-other-sources
+      [samples]="rules()?.samples ?? []"
+      [busy]="busy()"
+      (demo)="tryDemo($event)"
+      (savedReport)="openSavedReport($event)"
+    />
+  </div>
+</div>

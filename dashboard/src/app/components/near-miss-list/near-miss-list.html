@@ -1,0 +1,24 @@
+<ul class="list">
+  @for (nearMiss of visible(); track $index) {
+    <li>
+      <p>
+        <strong>{{ nearMiss.type }}</strong>, <span class="mono">{{ nearMiss.subject }}</span
+        >: {{ nearMiss.details }}
+      </p>
+      <app-evidence-lines [entry]="nearMiss" [unit]="unit()" />
+    </li>
+  }
+</ul>
+@if (afterTheFirst() > 0) {
+  <!-- One button for both ways, which stays in its place when it is pressed. A button that
+       disappeared with the press would take the keyboard focus away with it. -->
+  <div>
+    <button type="button" class="button" [attr.aria-expanded]="showAll()" (click)="showAll.set(!showAll())">
+      @if (showAll()) {
+        Show the first {{ shownAtFirst }} only
+      } @else {
+        Show {{ afterTheFirst() }} more
+      }
+    </button>
+  </div>
+}

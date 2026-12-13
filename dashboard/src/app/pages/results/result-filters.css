@@ -1,0 +1,41 @@
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* The three filters and the button in a row, lined up at their bottom edge; under each other on a phone. */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3) var(--space-4);
+}
+
+.field {
+  flex: 1 1 12rem;
+}
+
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+/* A switch that is on shows a tick in front of its word, so "on" is not told by the border colour alone.
+   "\2713" is the tick character. */
+.switch[aria-pressed="true"]::before {
+  content: "\2713";
+  margin-right: var(--space-1);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.switch[aria-pressed="false"] {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.count {
+  font-size: 0.8125rem;
+}

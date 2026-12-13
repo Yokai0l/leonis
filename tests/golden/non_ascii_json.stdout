@@ -1,0 +1,103 @@
+{
+    "summary": {
+        "total_flagged_ips": 2,
+        "total_flagged_accounts": 0,
+        "total_near_misses": 0,
+        "findings_by_severity": {
+            "CRITICAL": 0,
+            "HIGH": 2,
+            "MEDIUM": 0
+        }
+    },
+    "input": {
+        "unit": "line",
+        "read": 9,
+        "events": 9,
+        "web_requests": 0,
+        "not_recognised": 0,
+        "ioc_rejected": []
+    },
+    "thresholds": {
+        "bf_threshold": 5,
+        "spray_threshold": 3,
+        "success_after_fail_threshold": 3,
+        "time_window_minutes": 5,
+        "multi_host_threshold": 3,
+        "distributed_threshold": 5,
+        "slow_threshold": 20,
+        "slow_window_hours": 24,
+        "near_miss_margin": 1,
+        "web_login_threshold": 5,
+        "web_scan_threshold": 15
+    },
+    "results": {
+        "203.0.113.5": {
+            "ip_context": "external",
+            "max_severity": "HIGH",
+            "findings": [
+                {
+                    "type": "Brute Force",
+                    "severity": "HIGH",
+                    "details": "5 failed logins against user 'jos\u00e9' on host 'server' within 5 minutes",
+                    "mitre": {
+                        "id": "T1110.001",
+                        "name": "Brute Force: Password Guessing"
+                    },
+                    "hosts": [
+                        "server"
+                    ],
+                    "users": [
+                        "jos\u00e9"
+                    ],
+                    "count": 5,
+                    "first_seen": "2026-07-10T11:00:00",
+                    "last_seen": "2026-07-10T11:00:40",
+                    "evidence": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5
+                    ],
+                    "evidence_total": 5
+                }
+            ]
+        },
+        "10.0.0.5": {
+            "ip_context": "internal",
+            "max_severity": "HIGH",
+            "findings": [
+                {
+                    "type": "Suspicious Login Success",
+                    "severity": "HIGH",
+                    "details": "Login as 'zo\u00eb' on host 'b\u00fcro01' succeeded after 3 failed logins from this source within 5 minutes (3 against this account; 1 username and 1 host tried)",
+                    "mitre": {
+                        "id": "T1078",
+                        "name": "Valid Accounts"
+                    },
+                    "hosts": [
+                        "b\u00fcro01"
+                    ],
+                    "users": [
+                        "zo\u00eb"
+                    ],
+                    "count": 3,
+                    "first_seen": "2026-07-10T11:10:00",
+                    "last_seen": "2026-07-10T11:10:30",
+                    "evidence": [
+                        6,
+                        7,
+                        8,
+                        9
+                    ],
+                    "evidence_total": 4,
+                    "failures_before": 3,
+                    "usernames_tried": 1,
+                    "hosts_tried": 1
+                }
+            ]
+        }
+    },
+    "account_results": {},
+    "near_misses": []
+}

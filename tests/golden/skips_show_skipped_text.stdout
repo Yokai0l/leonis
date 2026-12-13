@@ -1,0 +1,29 @@
+Skipping invalid IOC entry: bad-host.example
+Skipping invalid IOC entry: 203.0.113.999
+
+=== SOC ANALYSIS REPORT ===
+
+Input: 14 lines read, 6 login events, 7 lines not recognised
+Flagged: 2 source IPs, 0 accounts | CRITICAL 1, HIGH 1, MEDIUM 0 | almost flagged: 0
+
+IP: 198.51.100.23 (external)
+Max Severity: CRITICAL
+  - [CRITICAL] IOC Match: Address is on the IOC list (entry 198.51.100.0/24): 2 login events, 1 successful; hosts: dc01, fs01
+      evidence: lines 10, 12 (2026-07-10 09:02:00 to 2026-07-10 09:02:30)
+----------------------------------------
+IP: 203.0.113.50 (external)
+Max Severity: HIGH
+  - [HIGH] IOC Match: Address is on the IOC list (entry 203.0.113.50): 3 login events, 0 successful; hosts: bastion
+      evidence: lines 3-4, 7 (2026-07-10 09:00:05 to 2026-07-10 09:00:13)
+  - [MEDIUM] Password Spraying (T1110.003): Tried 3 usernames on 1 host within 5 minutes: admin, root, test; 2 of them do not exist
+      evidence: lines 3-4, 7 (2026-07-10 09:00:05 to 2026-07-10 09:00:13)
+----------------------------------------
+
+=== LINES NOT RECOGNISED ===
+[!] Unsupported log line skipped: # exported from the lab bastion; several lines are not login events
+[!] Unsupported log line skipped: Jul 10 09:00:01 bastion sshd[2001]: Server listening on 0.0.0.0 port 22.
+[!] Unsupported log line skipped: Jul 10 09:00:20 bastion CRON[2010]: pam_unix(cron:session): session opened for user root by (uid=0)
+[!] Unsupported log line skipped: {"EventID": 4634, "IpAddress": "198.51.100.23", "TargetUserName": "svc_backup", "TimeCreated": "2026-07-10T09:02:05", "Computer": "fs01"}
+[!] Unsupported log line skipped: timestamp,host,user,source_ip,result
+[!] Unsupported log line skipped: ["this", "is", "JSON", "but", "not", "an", "event"]
+[!] Unsupported log line skipped: this line is plain text

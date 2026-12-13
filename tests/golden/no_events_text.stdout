@@ -1,0 +1,7 @@
+
+=== SOC ANALYSIS REPORT ===
+
+Input: 3 lines read, 0 login events, 3 lines not recognised
+Flagged: 0 source IPs, 0 accounts | CRITICAL 0, HIGH 0, MEDIUM 0 | almost flagged: 0
+
+[!] No login events were recognised in this file (3 lines read). This is not the same as a clean log.

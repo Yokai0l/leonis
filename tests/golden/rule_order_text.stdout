@@ -1,0 +1,24 @@
+
+=== SOC ANALYSIS REPORT ===
+
+Input: 14 lines read, 14 login events
+Flagged: 2 source IPs, 0 accounts | CRITICAL 1, HIGH 1, MEDIUM 0 | almost flagged: 1
+
+IP: 10.0.0.5 (internal)
+Max Severity: CRITICAL
+  - [CRITICAL] Suspicious Login Success (T1078): Login as 'admin' on host 'server' succeeded after 5 failed logins from this source within 5 minutes (5 against this account; 1 username and 1 host tried)
+      evidence: lines 9-14 (2026-07-10 10:05:00 to 2026-07-10 10:05:50)
+  - [HIGH] Brute Force (T1110.001): 5 failed logins against user 'admin' on host 'server' within 5 minutes
+      evidence: lines 9-13 (2026-07-10 10:05:00 to 2026-07-10 10:05:40)
+----------------------------------------
+IP: 203.0.113.5 (external)
+Max Severity: HIGH
+  - [HIGH] Brute Force (T1110.001): 5 failed logins against user 'alice' on host 'server' within 5 minutes
+      evidence: lines 1-5 (2026-07-10 10:00:00 to 2026-07-10 10:00:40)
+  - [MEDIUM] Password Spraying (T1110.003): Tried 3 usernames on 2 hosts within 5 minutes: alice, bob, carol
+      evidence: lines 1-8 (2026-07-10 10:00:00 to 2026-07-10 10:01:10)
+----------------------------------------
+
+=== ALMOST FLAGGED ===
+  - Multi-Host Targeting, 203.0.113.5: 2 of 3 hosts with failed logins within 5 minutes: server, web01
+      evidence: lines 1-8 (2026-07-10 10:00:00 to 2026-07-10 10:01:10)

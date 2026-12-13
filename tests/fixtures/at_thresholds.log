@@ -1,0 +1,18 @@
+Jul 10 08:00:00 server sshd[3001]: Failed password for alice from 203.0.113.10 port 41000 ssh2
+Jul 10 08:01:15 server sshd[3002]: Failed password for alice from 203.0.113.10 port 41001 ssh2
+Jul 10 08:02:30 server sshd[3003]: Failed password for alice from 203.0.113.10 port 41002 ssh2
+Jul 10 08:03:45 server sshd[3004]: Failed password for alice from 203.0.113.10 port 41003 ssh2
+Jul 10 08:05:00 server sshd[3005]: Failed password for alice from 203.0.113.10 port 41004 ssh2
+Jul 10 08:07:00 server sshd[3006]: Accepted password for analyst from 192.168.50.10 port 41100 ssh2
+Jul 10 08:10:00 server sshd[3007]: Failed password for erin from 198.51.100.20 port 42000 ssh2
+Jul 10 08:12:30 server sshd[3008]: Failed password for frank from 198.51.100.20 port 42001 ssh2
+Jul 10 08:15:00 server sshd[3009]: Failed password for grace from 198.51.100.20 port 42002 ssh2
+Jul 10 08:20:00 server sshd[3010]: Failed password for carol from 192.168.50.5 port 43000 ssh2
+Jul 10 08:21:40 server sshd[3011]: Failed password for carol from 192.168.50.5 port 43001 ssh2
+Jul 10 08:23:20 server sshd[3012]: Failed password for carol from 192.168.50.5 port 43002 ssh2
+Jul 10 08:25:00 server sshd[3013]: Accepted password for carol from 192.168.50.5 port 43003 ssh2
+{"EventID": 4625, "IpAddress": "10.1.2.3", "TargetUserName": "dave", "TimeCreated": "2026-07-10T08:30:00", "Computer": "win01"}
+{"EventID": 4625, "IpAddress": "10.1.2.3", "TargetUserName": "dave", "TimeCreated": "2026-07-10T08:32:30", "Computer": "dc01"}
+{"EventID": 4625, "IpAddress": "10.1.2.3", "TargetUserName": "dave", "TimeCreated": "2026-07-10T08:35:00", "Computer": "fs01"}
+{"EventID": 4624, "IpAddress": "192.0.2.60", "TargetUserName": "judy", "TimeCreated": "2026-07-10T08:50:00", "Computer": "win01"}
+{"EventID": 4624, "IpAddress": "192.0.2.60", "TargetUserName": "judy", "TimeCreated": "2026-07-10T08:51:00", "Computer": "fs01"}

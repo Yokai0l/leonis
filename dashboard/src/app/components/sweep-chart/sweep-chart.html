@@ -1,0 +1,53 @@
+<figure class="chart">
+  <figcaption>
+    <strong>{{ rule() }}</strong>
+    <!-- Not the class "flag" of styles.css, which forbids a line break: this text comes from the
+         report, and a saved report can hold any text here, however long. It has to be able to wrap. -->
+    <span class="flag-of-rule mono muted">{{ sweep().flag }}</span>
+  </figcaption>
+
+  @if (bars().length === 0) {
+    <p class="muted">The sweep of this rule has no steps.</p>
+  } @else {
+    <div class="rows">
+      <!-- What the two numbers of a column mean. It is built like a column, so it is as tall as
+           one and its two words stand next to the numbers of the first row. A screen reader
+           skips it: for a screen reader every column says both words itself. -->
+      <div class="column names" aria-hidden="true">
+        <span>flagged</span>
+        <span class="track"></span>
+        <span>threshold</span>
+      </div>
+      <!-- Bars that do not fit next to each other go on in a second row (see sweep-chart.css). -->
+      <ol class="bars">
+        @for (bar of bars(); track bar.threshold) {
+          <li class="column" [class.current]="bar.current">
+            <span class="flagged"><span class="visually-hidden">flagged: </span>{{ bar.flagged }}</span>
+            <span class="track"><span class="bar" [style.height.%]="bar.height"></span></span>
+            <span class="threshold">
+              <span class="visually-hidden">at threshold </span>{{ bar.threshold
+              }}@if (bar.current) {<span aria-hidden="true">*</span><span class="visually-hidden"> (the current setting)</span>}
+            </span>
+          </li>
+        }
+      </ol>
+    </div>
+    @if (isLong()) {
+      <!-- One button for both ways, which stays in its place when it is pressed. A button that
+           disappeared with the press would take the keyboard focus away with it. -->
+      <p class="cut">
+        <span class="muted">
+          @if (showAll()) {
+            All {{ bars().length }} thresholds.
+          } @else {
+            {{ bars().length }} of {{ sweep().steps.length }} thresholds, around the current one.
+          }
+        </span>
+        <!-- aria-expanded tells a screen reader which of the two states the chart is in. -->
+        <button type="button" class="button" [attr.aria-expanded]="showAll()" (click)="showAll.set(!showAll())">
+          {{ showAll() ? 'Show fewer' : 'Show all' }}<span class="visually-hidden"> thresholds of {{ rule() }}</span>
+        </button>
+      </p>
+    }
+  }
+</figure>

@@ -1,0 +1,43 @@
+.file-drop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* The place to drop a file on. A dashed line says "something goes in here". */
+.zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-4);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-sunken);
+  color: var(--color-text);
+  cursor: pointer;
+  text-align: center;
+}
+
+.zone:hover,
+.zone.dragging {
+  border-color: var(--color-accent);
+  border-style: solid;
+}
+
+.zone-action {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* The chosen file on the left, "Remove" on the right; under each other when the name is long. */
+.chosen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}

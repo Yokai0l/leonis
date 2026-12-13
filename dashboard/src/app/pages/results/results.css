@@ -1,0 +1,21 @@
+/* The heading on the left, the two buttons on the right; under each other on a narrow screen. */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.section {
+  gap: var(--space-3);
+}
+
+/* The charts in as many columns as fit. Each is at least 29rem wide where the
+   screen allows it: that is the room twelve bars need next to each other,
+   and twelve is the most a chart shows at first. */
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(29rem, 100%), 1fr));
+  gap: var(--space-3);
+}

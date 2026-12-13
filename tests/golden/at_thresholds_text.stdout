@@ -1,0 +1,26 @@
+
+=== SOC ANALYSIS REPORT ===
+
+Input: 18 lines read, 18 login events
+Flagged: 4 source IPs, 0 accounts | CRITICAL 0, HIGH 3, MEDIUM 1 | almost flagged: 0
+
+IP: 10.1.2.3 (internal)
+Max Severity: HIGH
+  - [HIGH] Multi-Host Targeting (T1110): Failed logins on 3 hosts within 5 minutes: dc01, fs01, win01
+      evidence: lines 14-16 (2026-07-10 08:30:00 to 2026-07-10 08:35:00)
+----------------------------------------
+IP: 192.168.50.5 (internal)
+Max Severity: HIGH
+  - [HIGH] Suspicious Login Success (T1078): Login as 'carol' on host 'server' succeeded after 3 failed logins from this source within 5 minutes (3 against this account; 1 username and 1 host tried)
+      evidence: lines 10-13 (2026-07-10 08:20:00 to 2026-07-10 08:25:00)
+----------------------------------------
+IP: 203.0.113.10 (external)
+Max Severity: HIGH
+  - [HIGH] Brute Force (T1110.001): 5 failed logins against user 'alice' on host 'server' within 5 minutes
+      evidence: lines 1-5 (2026-07-10 08:00:00 to 2026-07-10 08:05:00)
+----------------------------------------
+IP: 198.51.100.20 (external)
+Max Severity: MEDIUM
+  - [MEDIUM] Password Spraying (T1110.003): Tried 3 usernames on 1 host within 5 minutes: erin, frank, grace
+      evidence: lines 7-9 (2026-07-10 08:10:00 to 2026-07-10 08:15:00)
+----------------------------------------

@@ -1,0 +1,79 @@
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* The name of the file or demo log, in the normal text colour next to the quiet "Report of". */
+.source {
+  color: var(--color-text);
+}
+
+/* The counters in a row; they wrap on a narrow screen. */
+.counters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.counter {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* The skipped lines of the IOC list, and under a long list the button that shows the rest. */
+.rejected {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.rejected ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A little room between two lines: on a narrow screen each wraps, and they would run into each other. */
+.rejected li + li {
+  margin-top: var(--space-1);
+}
+
+summary {
+  width: fit-content;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+/* The thresholds in as many columns as fit. */
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: var(--space-1) var(--space-5);
+  margin: var(--space-2) 0 0;
+  font-size: 0.8125rem;
+}
+
+.threshold {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+dt {
+  color: var(--color-text-muted);
+}
+
+dd {
+  margin: 0;
+}

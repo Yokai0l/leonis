@@ -1,0 +1,3 @@
+Jul 10 07:59:58 server systemd[1]: Starting Daily apt download activities...
+Jul 10 08:00:01 server CRON[4101]: pam_unix(cron:session): session opened for user root by (uid=0)
+Jul 10 08:00:02 server sshd[4100]: Server listening on 0.0.0.0 port 22.

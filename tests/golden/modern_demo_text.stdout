@@ -1,0 +1,58 @@
+
+=== SOC ANALYSIS REPORT ===
+
+Input: 88 lines read, 60 login events, 13 lines not recognised
+Flagged: 7 source IPs, 1 account | CRITICAL 1, HIGH 6, MEDIUM 1 | almost flagged: 3
+
+IP: 198.51.100.90 (external)
+Max Severity: CRITICAL
+  - [CRITICAL] Suspicious Login Success (T1078): Login as 'deploy' on host 'web02' succeeded after 3 failed logins from this source within 5 minutes (0 against this account; 3 usernames and 1 host tried)
+      evidence: lines 78, 80, 82-83 (2026-12-08 14:02:06.072052 to 2026-12-08 14:03:30.595697)
+  - [MEDIUM] Password Spraying (T1110.003): Tried 3 usernames on 1 host within 5 minutes: oracle, postgres, test; 3 of them do not exist
+      evidence: lines 78, 80, 82 (2026-12-08 14:02:06.072052 to 2026-12-08 14:03:00.490968)
+----------------------------------------
+IP: 10.20.0.66 (internal)
+Max Severity: HIGH
+  - [HIGH] Multi-Host Targeting (T1110): Failed logins on 3 hosts within 5 minutes: db01, web01, web02
+      evidence: lines 86-88 (2026-12-08 14:30:10.909884 to 2026-12-08 14:31:15.119342)
+----------------------------------------
+IP: 192.0.2.150 (external)
+Max Severity: HIGH
+  - [HIGH] IOC Match: Address is on the IOC list (entry 192.0.2.0/24): 1 login event, 0 successful; hosts: web02
+      evidence: line 70 (2026-12-08 13:05:20.234220)
+----------------------------------------
+IP: 198.51.100.23 (external)
+Max Severity: HIGH
+  - [HIGH] Brute Force (T1110.001): 7 failed logins against user 'root' on host 'web01' within 5 minutes
+      evidence: lines 33-35, 37-39 (2026-12-08 10:30:02.359247 to 2026-12-08 10:30:29.987621)
+----------------------------------------
+IP: 203.0.113.99 (external)
+Max Severity: HIGH
+  - [HIGH] Log Injection Attempt: Username contains a forged source address (10.20.0.15); the real source is 203.0.113.99; hosts involved: bastion
+      evidence: line 49 (2026-12-08 11:20:44.034911)
+----------------------------------------
+IP: 203.0.113.200 (external)
+Max Severity: HIGH
+  - [HIGH] IOC Match: Address is on the IOC list (entry 203.0.113.200): 2 login events, 0 successful; hosts: bastion
+      evidence: lines 22-23 (2026-12-08 09:55:01.207228 to 2026-12-08 09:55:09.311957)
+----------------------------------------
+IP: 203.0.113.45 (external)
+Max Severity: MEDIUM
+  - [MEDIUM] Slow Brute Force (T1110.001): 20 failed logins against user 'admin' on host 'bastion' within 24 hours, at most 1 in any 5 minutes
+      evidence: lines 3, 6, 9, 13, 18, 21, 26, 32, 41, 44, 51, 53, 58, 61, 69, 72, 74-75, 84-85 (2026-12-08 08:05:33.217377 to 2026-12-08 14:25:36.805155)
+----------------------------------------
+
+=== ACCOUNTS UNDER ATTACK ===
+Account: postgres on db01
+Max Severity: HIGH
+  - [HIGH] Distributed Brute Force (T1110): Account 'postgres' on host 'db01' received failed logins from 5 source IPs within 5 minutes
+      evidence: lines 62, 64-67 (2026-12-08 12:40:05.396388 to 2026-12-08 12:42:50.920033)
+----------------------------------------
+
+=== ALMOST FLAGGED ===
+  - Suspicious Login Success, 10.20.0.32: 2 of 3 failed logins, then a login as 'frank' on host 'web01'
+      evidence: lines 27-29 (2026-12-08 10:12:30.730873 to 2026-12-08 10:12:55.940331)
+  - Brute Force, 10.20.0.44: 4 of 5 failed logins against user 'erin' on host 'db01' within 5 minutes
+      evidence: lines 42-43, 45-46 (2026-12-08 11:05:02.301808 to 2026-12-08 11:06:31.720724)
+  - Password Spraying, 203.0.113.77: 2 of 3 usernames tried within 5 minutes: guest, test
+      evidence: lines 19-20 (2026-12-08 09:41:12.893041 to 2026-12-08 09:41:25.997770)

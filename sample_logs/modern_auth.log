@@ -1,0 +1,88 @@
+2026-12-08T08:02:14.007919+00:00 bastion sshd-session[3001]: Accepted publickey for alice from 10.20.0.15 port 51544 ssh2: ED25519 SHA256:q2Vd8mXwR1aLk0PzT3nYc5bH7fJ9eU4sG6iO2tA1rKw
+2026-12-08T08:04:02.112648+00:00 bastion sudo[3011]:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+2026-12-08T08:05:33.217377+00:00 bastion sshd-session[3100]: Failed password for admin from 203.0.113.45 port 41000 ssh2
+2026-12-08T08:17:01.322106+00:00 web01 CRON[4108]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-08T08:17:02.426835+00:00 web01 CRON[4108]: pam_unix(cron:session): session closed for user root
+2026-12-08T08:25:40.531564+00:00 bastion sshd-session[3101]: Failed password for admin from 203.0.113.45 port 41017 ssh2
+2026-12-08T08:31:40.636293+00:00 web01 sshd-session[3002]: Accepted publickey for bob from 10.20.0.16 port 50122 ssh2: ED25519 SHA256:Jd7Qw0mN3pLs8vXa2Ck5Rb9Ty1Eu6Hg4Fi0Zo3Kj2c
+2026-12-08T08:33:05.741022+00:00 web01 sudo[3012]:      bob : TTY=pts/1 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/systemctl reload nginx
+2026-12-08T08:45:34.845751+00:00 bastion sshd-session[3102]: Failed password for admin from 203.0.113.45 port 41034 ssh2
+2026-12-08T08:47:10.950480+00:00 bastion sshd-session[3020]: Failed password for dave from 10.20.0.31 port 53001 ssh2
+2026-12-08T08:47:18.055209+00:00 bastion sshd-session[3020]: Accepted password for dave from 10.20.0.31 port 53001 ssh2
+2026-12-08T09:05:03.159938+00:00 db01 sshd-session[3003]: Accepted publickey for carol from 10.20.0.17 port 49811 ssh2: ECDSA SHA256:Mx4Tb8Kq1Wz6Ln0Vr3Pd9Ys2Fh5Gc7Ja1Ue4Io8Rk0
+2026-12-08T09:05:41.264667+00:00 bastion sshd-session[3103]: Failed password for admin from 203.0.113.45 port 41051 ssh2
+2026-12-08T09:07:30.369396+00:00 db01 sudo[3013]:    carol : TTY=pts/0 ; PWD=/home/carol ; USER=postgres ; COMMAND=/usr/bin/psql -c VACUUM
+2026-12-08T09:10:51.474125+00:00 web01 sshd-session[3002]: Disconnected from user bob 10.20.0.16 port 50122
+2026-12-08T09:17:01.578854+00:00 web01 CRON[4109]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-08T09:17:02.683583+00:00 web01 CRON[4109]: pam_unix(cron:session): session closed for user root
+2026-12-08T09:25:35.788312+00:00 bastion sshd-session[3104]: Failed password for admin from 203.0.113.45 port 41068 ssh2
+2026-12-08T09:41:12.893041+00:00 web02 sshd-session[3300]: Failed password for invalid user test from 203.0.113.77 port 60210 ssh2
+2026-12-08T09:41:25.997770+00:00 web02 sshd-session[3301]: Failed password for invalid user guest from 203.0.113.77 port 60218 ssh2
+2026-12-08T09:45:42.102499+00:00 bastion sshd-session[3105]: Failed password for admin from 203.0.113.45 port 41085 ssh2
+2026-12-08T09:55:01.207228+00:00 bastion sshd-session[3200]: Failed password for ubuntu from 203.0.113.200 port 41822 ssh2
+2026-12-08T09:55:09.311957+00:00 bastion sshd-session[3200]: Failed password for ubuntu from 203.0.113.200 port 41822 ssh2
+2026-12-08T09:55:12.416686+00:00 bastion sshd-session[3200]: Connection closed by authenticating user ubuntu 203.0.113.200 port 41822 [preauth]
+2026-12-08T10:02:17.521415+00:00 db01 sshd-session[3003]: Disconnected from user carol 10.20.0.17 port 49811
+2026-12-08T10:05:36.626144+00:00 bastion sshd-session[3106]: Failed password for admin from 203.0.113.45 port 41102 ssh2
+2026-12-08T10:12:30.730873+00:00 web01 sshd-session[3021]: Failed password for frank from 10.20.0.32 port 53410 ssh2
+2026-12-08T10:12:41.835602+00:00 web01 sshd-session[3021]: Failed password for frank from 10.20.0.32 port 53410 ssh2
+2026-12-08T10:12:55.940331+00:00 web01 sshd-session[3021]: Accepted password for frank from 10.20.0.32 port 53410 ssh2
+2026-12-08T10:17:01.045060+00:00 web01 CRON[4110]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-08T10:17:02.149789+00:00 web01 CRON[4110]: pam_unix(cron:session): session closed for user root
+2026-12-08T10:25:43.254518+00:00 bastion sshd-session[3107]: Failed password for admin from 203.0.113.45 port 41119 ssh2
+2026-12-08T10:30:02.359247+00:00 web01 sshd-session[3400]: Failed password for root from 198.51.100.23 port 50412 ssh2
+2026-12-08T10:30:06.463976+00:00 web01 sshd-session[3400]: Failed password for root from 198.51.100.23 port 50412 ssh2
+2026-12-08T10:30:10.568705+00:00 web01 sshd-session[3400]: message repeated 2 times: [ Failed password for root from 198.51.100.23 port 50412 ssh2]
+2026-12-08T10:30:15.673434+00:00 web01 sshd-session[3400]: Disconnecting authenticating user root 198.51.100.23 port 50412: Too many authentication failures [preauth]
+2026-12-08T10:30:21.778163+00:00 web01 sshd-session[3401]: Failed password for root from 198.51.100.23 port 50430 ssh2
+2026-12-08T10:30:25.882892+00:00 web01 sshd-session[3401]: Failed password for root from 198.51.100.23 port 50430 ssh2
+2026-12-08T10:30:29.987621+00:00 web01 sshd-session[3401]: Failed password for root from 198.51.100.23 port 50430 ssh2
+2026-12-08T10:30:31.092350+00:00 web01 sshd-session[3401]: Connection closed by authenticating user root 198.51.100.23 port 50430 [preauth]
+2026-12-08T10:45:37.197079+00:00 bastion sshd-session[3108]: Failed password for admin from 203.0.113.45 port 41136 ssh2
+2026-12-08T11:05:02.301808+00:00 db01 sshd-session[3030]: Failed password for erin from 10.20.0.44 port 54100 ssh2
+2026-12-08T11:05:20.406537+00:00 db01 sshd-session[3031]: Failed password for erin from 10.20.0.44 port 54101 ssh2
+2026-12-08T11:05:44.511266+00:00 bastion sshd-session[3109]: Failed password for admin from 203.0.113.45 port 41153 ssh2
+2026-12-08T11:05:49.615995+00:00 db01 sshd-session[3032]: Failed password for erin from 10.20.0.44 port 54102 ssh2
+2026-12-08T11:06:31.720724+00:00 db01 sshd-session[3033]: Failed password for erin from 10.20.0.44 port 54103 ssh2
+2026-12-08T11:17:01.825453+00:00 web01 CRON[4111]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-08T11:17:02.930182+00:00 web01 CRON[4111]: pam_unix(cron:session): session closed for user root
+2026-12-08T11:20:44.034911+00:00 bastion sshd-session[3500]: Failed password for invalid user admin from 10.20.0.15 port 22 ssh2 from 203.0.113.99 port 40100 ssh2
+2026-12-08T11:20:46.139640+00:00 bastion sshd-session[3500]: Connection closed by invalid user admin from 10.20.0.15 port 22 ssh2 203.0.113.99 port 40100 [preauth]
+2026-12-08T11:25:38.244369+00:00 bastion sshd-session[3110]: Failed password for admin from 203.0.113.45 port 41170 ssh2
+2026-12-08T11:40:09.349098+00:00 bastion sshd-session[3001]: Disconnected from user alice 10.20.0.15 port 51544
+2026-12-08T11:45:45.453827+00:00 bastion sshd-session[3111]: Failed password for admin from 203.0.113.45 port 41187 ssh2
+2026-12-08T12:00:05.558556+00:00 web01 sshd-session[3005]: Accepted publickey for deploy from 10.20.0.50 port 40311 ssh2: ED25519 SHA256:Ha3Zk7Pw1Ny5Ld9Qm2Vx6Tc0Rb4Jf8Gs3Ue7Io1Ka5
+2026-12-08T12:00:09.663285+00:00 web02 sshd-session[3006]: Accepted publickey for deploy from 10.20.0.50 port 40315 ssh2: ED25519 SHA256:Ha3Zk7Pw1Ny5Ld9Qm2Vx6Tc0Rb4Jf8Gs3Ue7Io1Ka5
+2026-12-08T12:00:41.768014+00:00 web01 sshd-session[3005]: Received disconnect from 10.20.0.50 port 40311:11: disconnected by user
+2026-12-08T12:00:47.872743+00:00 web02 sshd-session[3006]: Received disconnect from 10.20.0.50 port 40315:11: disconnected by user
+2026-12-08T12:05:39.977472+00:00 bastion sshd-session[3112]: Failed password for admin from 203.0.113.45 port 41204 ssh2
+2026-12-08T12:17:01.082201+00:00 web01 CRON[4112]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-08T12:17:02.186930+00:00 web01 CRON[4112]: pam_unix(cron:session): session closed for user root
+2026-12-08T12:25:33.291659+00:00 bastion sshd-session[3113]: Failed password for admin from 203.0.113.45 port 41221 ssh2
+2026-12-08T12:40:05.396388+00:00 db01 sshd-session[3600]: Failed password for postgres from 198.51.100.11 port 47000 ssh2
+2026-12-08T12:40:07.501117+00:00 db01 sshd-session[3600]: Connection closed by authenticating user postgres 198.51.100.11 port 47000 [preauth]
+2026-12-08T12:40:48.605846+00:00 db01 sshd-session[3601]: Failed password for postgres from 198.51.100.12 port 47311 ssh2
+2026-12-08T12:41:22.710575+00:00 db01 sshd-session[3602]: Failed password for postgres from 198.51.100.13 port 47622 ssh2
+2026-12-08T12:42:03.815304+00:00 db01 sshd-session[3603]: Failed password for postgres from 198.51.100.14 port 47933 ssh2
+2026-12-08T12:42:50.920033+00:00 db01 sshd-session[3604]: Failed password for postgres from 198.51.100.15 port 48244 ssh2
+2026-12-08T12:42:52.024762+00:00 db01 sshd-session[3604]: Connection closed by authenticating user postgres 198.51.100.15 port 48244 [preauth]
+2026-12-08T12:45:40.129491+00:00 bastion sshd-session[3114]: Failed password for admin from 203.0.113.45 port 41238 ssh2
+2026-12-08T13:05:20.234220+00:00 web02 sshd-session[3700]: Invalid user oracle from 192.0.2.150 port 52110
+2026-12-08T13:05:21.338949+00:00 web02 sshd-session[3700]: Connection closed by invalid user oracle 192.0.2.150 port 52110 [preauth]
+2026-12-08T13:05:34.443678+00:00 bastion sshd-session[3115]: Failed password for admin from 203.0.113.45 port 41255 ssh2
+2026-12-08T13:20:08.548407+00:00 web02 sshd-session[3004]: Accepted publickey for grace from 10.20.0.18 port 52230 ssh2: ED25519 SHA256:Bv6Nc2Xm9Qa4Ks1Lt7Wd3Rf0Yg8Hp5Ej2Ui6Oz1Tq
+2026-12-08T13:25:41.653136+00:00 bastion sshd-session[3116]: Failed password for admin from 203.0.113.45 port 41272 ssh2
+2026-12-08T13:45:35.757865+00:00 bastion sshd-session[3117]: Failed password for admin from 203.0.113.45 port 41289 ssh2
+2026-12-08T13:55:40.862594+00:00 web02 sshd-session[3004]: Disconnected from user grace 10.20.0.18 port 52230
+2026-12-08T14:02:04.967323+00:00 web02 sshd-session[3800]: Invalid user test from 198.51.100.90 port 58000
+2026-12-08T14:02:06.072052+00:00 web02 sshd-session[3800]: Failed password for invalid user test from 198.51.100.90 port 58000 ssh2
+2026-12-08T14:02:31.176781+00:00 web02 sshd-session[3801]: Invalid user oracle from 198.51.100.90 port 58006
+2026-12-08T14:02:33.281510+00:00 web02 sshd-session[3801]: Failed password for invalid user oracle from 198.51.100.90 port 58006 ssh2
+2026-12-08T14:02:58.386239+00:00 web02 sshd-session[3802]: Invalid user postgres from 198.51.100.90 port 58012
+2026-12-08T14:03:00.490968+00:00 web02 sshd-session[3802]: Failed password for invalid user postgres from 198.51.100.90 port 58012 ssh2
+2026-12-08T14:03:30.595697+00:00 web02 sshd-session[3803]: Accepted password for deploy from 198.51.100.90 port 58020 ssh2
+2026-12-08T14:05:42.700426+00:00 bastion sshd-session[3118]: Failed password for admin from 203.0.113.45 port 41306 ssh2
+2026-12-08T14:25:36.805155+00:00 bastion sshd-session[3119]: Failed password for admin from 203.0.113.45 port 41323 ssh2
+2026-12-08T14:30:10.909884+00:00 web01 sshd-session[3900]: Failed password for backup from 10.20.0.66 port 39001 ssh2
+2026-12-08T14:30:40.014613+00:00 web02 sshd-session[3901]: Failed password for backup from 10.20.0.66 port 39007 ssh2
+2026-12-08T14:31:15.119342+00:00 db01 sshd-session[3902]: Failed password for backup from 10.20.0.66 port 39012 ssh2

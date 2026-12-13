@@ -1,0 +1,34 @@
+<article class="card subject" [class]="'is-' + subject().maxSeverity.toLowerCase()">
+  <header class="head">
+    <h3 class="mono">{{ subject().title }}</h3>
+    @if (subject().context; as context) {
+      <!-- external, internal, loopback or unknown -->
+      <span class="context">{{ context }}</span>
+    }
+    <span class="max">
+      <span class="muted">Max severity </span>
+      <app-severity-badge [severity]="subject().maxSeverity" />
+    </span>
+  </header>
+
+  <ul class="findings">
+    @for (finding of visible(); track $index) {
+      <li><app-finding-card [finding]="finding" [unit]="unit()" /></li>
+    }
+  </ul>
+  @if (isLong()) {
+    <!-- One button for both ways, which stays in its place when it is pressed. A button that
+         disappeared with the press would take the keyboard focus away with it. Its last words
+         are for a screen reader, which hears the button without the card around it. -->
+    <div>
+      <button type="button" class="button" [attr.aria-expanded]="showAll()" (click)="showAll.set(!showAll())">
+        @if (showAll()) {
+          Show only the first {{ shownAtFirst }} findings
+        } @else {
+          Show all {{ subject().findings.length }} findings
+        }
+        <span class="visually-hidden">of {{ subject().title }}</span>
+      </button>
+    </div>
+  }
+</article>

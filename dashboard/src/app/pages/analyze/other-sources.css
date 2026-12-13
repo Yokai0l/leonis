@@ -1,0 +1,23 @@
+/* The two cards under each other. */
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.demos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each demo button as wide as the card, its title starting at the left. */
+.demos .button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+}

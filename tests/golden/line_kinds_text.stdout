@@ -1,0 +1,30 @@
+
+=== SOC ANALYSIS REPORT ===
+
+Input: 26 lines read, 17 login events, 2 lines not recognised
+Flagged: 4 source IPs, 0 accounts | CRITICAL 0, HIGH 2, MEDIUM 2 | almost flagged: 0
+
+IP: 198.51.100.23 (external)
+Max Severity: HIGH
+  - [HIGH] Brute Force (T1110.001): 5 failed logins against user 'admin' on host 'web01' within 5 minutes
+      evidence: lines 12-13 (2026-07-10 09:10:04 to 2026-07-10 09:10:12)
+----------------------------------------
+IP: 203.0.113.99 (external)
+Max Severity: HIGH
+  - [HIGH] Log Injection Attempt: Username contains a forged source address (10.0.0.5); the real source is 203.0.113.99; hosts involved: edge01
+      evidence: line 22 (2026-07-10 04:30:00)
+----------------------------------------
+IP: 198.51.100.77 (external)
+Max Severity: MEDIUM
+  - [MEDIUM] Password Spraying (T1110.003): Tried 4 usernames on 1 host within 5 minutes: alice, bob, carol, dave; 2 of them do not exist
+      evidence: lines 23-26 (2026-07-10 09:40:00.123456 to 2026-07-10 09:40:30.123456)
+----------------------------------------
+IP: 203.0.113.50 (external)
+Max Severity: MEDIUM
+  - [MEDIUM] Password Spraying (T1110.003): Tried 3 usernames on 1 host within 5 minutes: oracle, postgres, ubnt; 3 of them do not exist
+      evidence: lines 3, 5, 7 (2026-07-10 09:00:05.104211 to 2026-07-10 09:00:13.310998)
+----------------------------------------
+
+=== LINES NOT RECOGNISED ===
+[!] Unsupported log line skipped: # a small log with one line of every kind the readers know besides plain "Failed password" and "Accepted password"
+[!] Unsupported log line skipped: 2026-07-10T09:00:00.000000+00:00 bastion sshd[900]: Server listening on 0.0.0.0 port 22.

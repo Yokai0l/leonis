@@ -1,0 +1,51 @@
+<section class="card filters" aria-labelledby="filters-heading">
+  <h2 id="filters-heading" class="visually-hidden">Filters</h2>
+
+  <div class="controls">
+    <div class="field" role="group" aria-labelledby="severity-label">
+      <span class="label" id="severity-label">Highest severity</span>
+      <div class="switches">
+        @for (severity of severities; track severity) {
+          <!-- aria-pressed tells a screen reader whether the switch is on. -->
+          <button
+            type="button"
+            class="button switch"
+            [attr.aria-pressed]="store.severities()[severity]"
+            (click)="store.toggleSeverity(severity)"
+          >
+            {{ severity }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="rule-filter">Rule</label>
+      <select id="rule-filter" #rule (change)="store.rule.set(rule.value)">
+        <option value="" [selected]="store.rule() === ''">Every rule</option>
+        @for (name of store.rulesPresent(); track name) {
+          <option [value]="name" [selected]="store.rule() === name">{{ name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="text-filter">Address, user or host</label>
+      <input
+        id="text-filter"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        #text
+        [value]="store.text()"
+        (input)="store.text.set(text.value)"
+      />
+    </div>
+
+    <button type="button" class="button" [disabled]="!store.filtersActive()" (click)="store.clearFilters()">
+      Clear filters
+    </button>
+  </div>
+
+  <p class="count muted" role="status">{{ store.countText() }}</p>
+</section>

@@ -1,0 +1,3 @@
+Skipping invalid IOC entry: bad-host.example
+Skipping invalid IOC entry: 203.0.113.999
+[+] JSON report saved to report.json

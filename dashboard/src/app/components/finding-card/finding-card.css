@@ -1,0 +1,54 @@
+.finding {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+/* The badge, the rule and the ATT&CK id on one line; they wrap on a narrow screen. */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+summary {
+  width: fit-content;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+dl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: 2px solid var(--color-border);
+  font-size: 0.8125rem;
+}
+
+/* The name on the left in a column of its own, the value next to it; under each other on a phone. */
+.row-of-list {
+  display: grid;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+}
+
+@media (max-width: 30rem) {
+  .row-of-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+dt {
+  color: var(--color-text-muted);
+}
+
+dd {
+  margin: 0;
+  font-size: 0.8125rem;
+}

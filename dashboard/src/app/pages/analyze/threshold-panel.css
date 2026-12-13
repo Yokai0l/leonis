@@ -1,0 +1,24 @@
+/* The line that opens and closes the panel: the title, and how many thresholds were changed. */
+summary {
+  cursor: pointer;
+}
+
+.title {
+  margin-right: var(--space-3);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+/* As many columns as fit, each at least 15rem wide: three on a desktop, one on a phone. */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: var(--space-4);
+}

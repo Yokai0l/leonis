@@ -1,0 +1,57 @@
+<section class="card summary" aria-label="Summary of the report">
+  <p class="muted">Report of <strong class="source">{{ sourceLabel() }}</strong></p>
+  <p><span class="muted">Input:</span> {{ inputText() }}</p>
+
+  <!-- One sentence for screen readers; the counters under it say the same to the eye. -->
+  <p class="visually-hidden">{{ flaggedText() }}</p>
+  <ul class="counters" aria-hidden="true">
+    <li class="muted">Flagged:</li>
+    <li class="counter">{{ sources() }}</li>
+    <li class="counter">{{ accounts() }}</li>
+    @for (severity of severities; track severity) {
+      <li><app-severity-badge [severity]="severity" [count]="bySeverity()[severity]" /></li>
+    }
+    <li class="counter">almost flagged: {{ report().near_misses.length }}</li>
+  </ul>
+
+  @if (report().input.ioc_rejected.length > 0) {
+    <!-- A typing mistake in the IOC list must not go unnoticed: the command line prints these lines too. -->
+    <div class="notice notice-warning rejected">
+      <ul>
+        @for (entry of rejected(); track $index) {
+          <li>Skipping invalid IOC entry: <span class="mono">{{ entry }}</span></li>
+        }
+      </ul>
+      @if (manyRejected()) {
+        <!-- One button for both ways, which stays in its place when it is pressed, so the
+             keyboard focus stays on it. -->
+        <div>
+          <button
+            type="button"
+            class="button"
+            [attr.aria-expanded]="showAllRejected()"
+            (click)="showAllRejected.set(!showAllRejected())"
+          >
+            @if (showAllRejected()) {
+              Show only the first {{ rejectedShownAtFirst }} skipped IOC entries
+            } @else {
+              Show all {{ report().input.ioc_rejected.length }} skipped IOC entries
+            }
+          </button>
+        </div>
+      }
+    </div>
+  }
+
+  <details>
+    <summary>Thresholds of this analysis</summary>
+    <dl>
+      @for (threshold of thresholds(); track threshold.label) {
+        <div class="threshold">
+          <dt>{{ threshold.label }}</dt>
+          <dd class="mono">{{ threshold.value }}</dd>
+        </div>
+      }
+    </dl>
+  </details>
+</section>

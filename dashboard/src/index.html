@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Leonis</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Tells the browser that the page has a light and a dark look, so that
+       its own parts (scroll bars, form controls) follow the system setting too. -->
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <!-- The build adds one link to the style sheet and one script here, both
+       files of this server. Nothing is loaded from another host.
+       angular.json switches "inlineCritical" off: that option would give the
+       link an onload attribute, a script inside the page, which the
+       Content-Security-Policy of the API (api/app.py) does not allow. -->
+</head>
+<body>
+  <app-root></app-root>
+  <noscript>The dashboard needs JavaScript. The command line (python3 src/main.py) works without a browser.</noscript>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<section class="section">
+  <h2>{{ heading() }}</h2>
+  @for (subject of visible(); track subject.key) {
+    <app-subject-card [subject]="subject" [unit]="unit()" />
+  }
+  @if (isLong()) {
+    <div>
+      <button type="button" class="button" (click)="showMoreOrStartAgain()">
+        @if (leftOut() > 0) {
+          Show {{ nextStep() }} more ({{ leftOut() }} not shown)
+        } @else {
+          Show the first {{ cardsPerStep }} only
+        }
+      </button>
+    </div>
+  }
+</section>

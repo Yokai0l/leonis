@@ -1,0 +1,77 @@
+<div class="page stack">
+  <header class="stack intro">
+    <h1>Rules</h1>
+    <p class="muted">
+      The rules in the order the engine lists them, each with the closest MITRE ATT&CK technique. The
+      label is the closest one for what a rule looks for; it is not proof that the technique was used.
+    </p>
+  </header>
+
+  <div class="stack messages">
+    <p class="status" role="status">{{ status() }}</p>
+    <app-error-banner [message]="error()" />
+    @if (error()) {
+      <div><button type="button" class="button" (click)="load()">Ask the API again</button></div>
+    }
+  </div>
+
+  @if (answer()) {
+    @if (timeWindow() !== null) {
+      <p>
+        The time window is <strong>{{ timeWindow() }} minutes</strong> by default. Every number below is a
+        default and can be changed on the Analyze screen.
+      </p>
+    }
+
+    <div class="card table-wrap">
+      <!-- The roles repeat what the elements already are; styles.css says why (see "table-stacked"). -->
+      <table class="table table-stacked" role="table">
+        <caption class="visually-hidden">The rules of the engine</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Rule</th>
+            <th scope="col" role="columnheader">ATT&CK</th>
+            <th scope="col" role="columnheader">Threshold (default)</th>
+            <th scope="col" role="columnheader">Looks for</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          @for (row of rows(); track $index) {
+            <tr role="row">
+              <th scope="row" role="rowheader">{{ row.name }}</th>
+              <td role="cell" data-label="ATT&CK">
+                <span>
+                  @if (row.mitre; as mitre) {
+                    <app-technique-link [technique]="mitre" />
+                    <span class="technique-name">{{ mitre.name }}</span>
+                  } @else {
+                    <span class="muted">none</span>
+                  }
+                </span>
+              </td>
+              <td role="cell" data-label="Threshold">
+                <span>
+                  @for (threshold of row.thresholds; track threshold.label) {
+                    <span class="threshold">{{ threshold.label }}: <strong class="mono">{{ threshold.value }}</strong></span>
+                  } @empty {
+                    <span class="muted">no threshold</span>
+                  }
+                </span>
+              </td>
+              <td role="cell" data-label="Looks for" class="looks-for">{{ row.looksFor }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <section class="stack section">
+    <h2>What the logs cannot show</h2>
+    <ul class="card limits">
+      @for (limit of limits; track $index) {
+        <li>{{ limit }}</li>
+      }
+    </ul>
+  </section>
+</div>

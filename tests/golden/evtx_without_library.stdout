@@ -1,0 +1,2 @@
+[!] Raw .evtx parsing requires the python-evtx package.
+[!] Install it with: pip install python-evtx

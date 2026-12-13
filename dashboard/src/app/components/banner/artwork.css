@@ -1,0 +1,26 @@
+/* The element itself is a box that its place on the page gives a width; the drawing fills it. */
+:host {
+  display: block;
+}
+
+.artwork {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Every dot is a very short line with round ends (see pathOf): the thickness is the size of a dot. */
+.artwork path {
+  fill: none;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+/* The two colours come from the place that shows the artwork (see banner.css). Without them: the colour of the text. */
+.picture {
+  stroke: var(--artwork-colour, currentColor);
+}
+
+.emblem {
+  stroke: var(--emblem-colour, currentColor);
+}

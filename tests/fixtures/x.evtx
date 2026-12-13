@@ -1,0 +1,2 @@
+This is a plain text file with an .evtx name, not a Windows event log.
+It is used to check what the tool says when python-evtx is not installed.

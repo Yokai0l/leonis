@@ -1,0 +1,51 @@
+/*
+  The banner looks like a piece of a terminal: dark in the light and in the
+  dark look of the page. So its colours are fixed here and do not come from
+  the variables of styles.css. The two colours of the artwork are handed
+  down to artwork.css by name. The owner chose them: the artwork blue, the
+  emblem yellow (banner.spec.ts holds the two values).
+*/
+.banner {
+  --artwork-colour: #58a6ff;
+  --emblem-colour: #f2cc60;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4) var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid #30363d;
+  border-radius: var(--radius);
+  background: #0d1117;
+  color: #e6edf3;
+}
+
+/* The artwork keeps its width; narrower on a narrow screen. */
+.banner-artwork {
+  flex: none;
+  width: min(15rem, 60vw);
+}
+
+/* The name and the caption under each other, beside the artwork. The two together stand in the middle of the panel. */
+.banner-words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* The large letters keep their width where there is room, and shrink with a narrow screen. Never wider than the panel has room for. */
+.banner-name {
+  width: min(24rem, 78vw);
+  max-width: 100%;
+}
+
+.banner-caption {
+  margin: 0;
+  color: #9da7b3;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+}

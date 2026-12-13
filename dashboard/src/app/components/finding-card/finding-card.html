@@ -1,0 +1,24 @@
+<div class="finding">
+  <p class="head">
+    <app-severity-badge [severity]="finding().severity" />
+    <strong class="rule">{{ finding().type }}</strong>
+    @if (finding().mitre; as mitre) {
+      <app-technique-link [technique]="mitre" />
+    }
+  </p>
+
+  <p class="details">{{ finding().details }}</p>
+  <app-evidence-lines [entry]="finding()" [unit]="unit()" />
+
+  <details>
+    <summary>More<span class="visually-hidden"> about this finding</span></summary>
+    <dl>
+      @for (row of rows(); track row.label) {
+        <div class="row-of-list">
+          <dt>{{ row.label }}</dt>
+          <dd class="mono">{{ row.value }}</dd>
+        </div>
+      }
+    </dl>
+  </details>
+</div>

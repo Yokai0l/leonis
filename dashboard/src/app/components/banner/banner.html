@@ -1,0 +1,8 @@
+<!-- One picture for a screen reader: role="img" hides what is inside and the label names it. -->
+<div class="banner" role="img" [attr.aria-label]="label">
+  <app-artwork class="banner-artwork" />
+  <div class="banner-words">
+    <app-large-name class="banner-name" />
+    <p class="banner-caption">{{ caption }}</p>
+  </div>
+</div>

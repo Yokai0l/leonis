@@ -1,0 +1,10 @@
+# The tests compare the files in these two folders byte for byte.
+#
+# On some machines (Windows with core.autocrlf switched on) git rewrites the
+# line endings of text files when it checks them out: LF becomes CRLF. The
+# saved outputs would then no longer match what the tool prints.
+#
+# "-text" tells git to leave the line endings of these files alone, on every
+# machine and whatever its settings are.
+tests/golden/** -text
+tests/fixtures/** -text

@@ -1,0 +1,89 @@
+/* The frame around every screen: the bar at the top, the content, the footer. */
+
+/* Off the screen until the Tab key reaches it, then at the top left corner. */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  transform: translateY(-300%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.top {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+/* The name on the left and the navigation next to it; under each other on a narrow screen. */
+.top-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-5);
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-4);
+}
+
+.product {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a {
+  display: block;
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 2px solid transparent;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  background: var(--color-sunken);
+}
+
+/* The screen that is open: the accent colour, a line under it, and bold, so it is not marked by colour alone. */
+.nav a.current {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+main {
+  display: block;
+}
+
+/* The focus is put on <main> by code after a change of screen; a ring around the whole content would only distract. */
+main:focus {
+  outline: none;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-5);
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}

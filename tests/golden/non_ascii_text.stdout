@@ -1,0 +1,16 @@
+
+=== SOC ANALYSIS REPORT ===
+
+Input: 9 lines read, 9 login events
+Flagged: 2 source IPs, 0 accounts | CRITICAL 0, HIGH 2, MEDIUM 0 | almost flagged: 0
+
+IP: 10.0.0.5 (internal)
+Max Severity: HIGH
+  - [HIGH] Suspicious Login Success (T1078): Login as 'zoë' on host 'büro01' succeeded after 3 failed logins from this source within 5 minutes (3 against this account; 1 username and 1 host tried)
+      evidence: lines 6-9 (2026-07-10 11:10:00 to 2026-07-10 11:10:30)
+----------------------------------------
+IP: 203.0.113.5 (external)
+Max Severity: HIGH
+  - [HIGH] Brute Force (T1110.001): 5 failed logins against user 'josé' on host 'server' within 5 minutes
+      evidence: lines 1-5 (2026-07-10 11:00:00 to 2026-07-10 11:00:40)
+----------------------------------------

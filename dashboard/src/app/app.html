@@ -1,0 +1,46 @@
+<!-- The first thing the Tab key reaches. It is only visible while it has the focus. -->
+<a class="skip-link" href="#main" (click)="skipToContent($event)">Skip to the content</a>
+
+<header class="top">
+  <div class="top-inner">
+    <p class="product">Leonis</p>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li>
+          <a
+            routerLink="/"
+            routerLinkActive="current"
+            [routerLinkActiveOptions]="{ exact: true }"
+            ariaCurrentWhenActive="page"
+            >Analyze</a
+          >
+        </li>
+        @if (store.report()) {
+          <li>
+            <a routerLink="/results" routerLinkActive="current" ariaCurrentWhenActive="page">Results</a>
+          </li>
+        }
+        <li>
+          <a routerLink="/self-test" routerLinkActive="current" ariaCurrentWhenActive="page">Self-test</a>
+        </li>
+        <li>
+          <a routerLink="/rules" routerLinkActive="current" ariaCurrentWhenActive="page">Rules</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- tabindex="-1" lets the code put the focus here (see app.ts); the Tab key does not stop on it. -->
+<main id="main" #main tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer class="bottom">
+  <p>
+    Local use only. The tool has no accounts and no passwords, so its server must stay on this
+    machine (127.0.0.1) and must not be opened to a network.
+  </p>
+  <!-- Empty until the API has answered or failed to. -->
+  <p>{{ apiState() }}</p>
+</footer>

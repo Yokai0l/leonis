@@ -1,0 +1,8 @@
+# IOC list for the demo log sample_logs/modern_auth.log.
+# Synthetic: every entry is from a range set aside for documentation.
+# One entry per line, a single address or a CIDR range; text after "#" is a comment.
+
+# A scanning network named by a (made-up) threat feed.
+192.0.2.0/24
+# A single address reported for guessing passwords on other servers.
+203.0.113.200

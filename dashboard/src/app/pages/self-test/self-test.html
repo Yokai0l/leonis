@@ -1,0 +1,77 @@
+<div class="page stack">
+  <header class="stack intro">
+    <h1>Evasion self-test</h1>
+    <p class="muted">
+      Each scenario is a small synthetic attack built to slip past one rule, sized from the default
+      thresholds. The real rules analyse it, and the verdict says whether they caught it.
+    </p>
+  </header>
+
+  <div class="stack messages">
+    <p class="status" role="status">{{ status() }}</p>
+    <app-error-banner [message]="error()" />
+    @if (error()) {
+      <div><button type="button" class="button" (click)="load()">Run it again</button></div>
+    }
+  </div>
+
+  @if (result(); as loaded) {
+    <p class="summary">{{ summary() }}</p>
+
+    <div class="card table-wrap">
+      <!-- The roles repeat what the elements already are; styles.css says why (see "table-stacked"). -->
+      <table class="table table-stacked" role="table">
+        <caption class="visually-hidden">The scenarios of the self-test and their verdicts</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Scenario</th>
+            <th scope="col" role="columnheader">Tries to evade</th>
+            <th scope="col" role="columnheader">Verdict</th>
+            <th scope="col" role="columnheader">Caught by</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          @for (scenario of loaded.scenarios; track $index) {
+            <tr role="row">
+              <th scope="row" role="rowheader">{{ scenario.name }}</th>
+              <td role="cell" data-label="Tries to evade">{{ scenario.evades }}</td>
+              <!-- The verdict is a word. Its colour only repeats what the word says. -->
+              <td role="cell" data-label="Verdict">
+                <span><span class="verdict" [class]="verdictClass(scenario)">{{ scenario.verdict }}</span></span>
+              </td>
+              <td role="cell" data-label="Caught by">{{ caughtByText(scenario) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <dl class="legend">
+      <div><dt><span class="verdict caught">CAUGHT</span></dt><dd>A finding names the attacker. It need not come from the rule the attack tried to evade.</dd></div>
+      <div><dt><span class="verdict almost">ALMOST</span></dt><dd>Only the "almost flagged" list names the attacker. Nothing is flagged.</dd></div>
+      <div><dt><span class="verdict missed">MISSED</span></dt><dd>Nothing names the attacker. This is a real gap in the rules at these thresholds, not an error of the test.</dd></div>
+    </dl>
+
+    @if (gotThrough().length > 0) {
+      <section class="stack section">
+        <h2>What gets through, and how</h2>
+        <ul class="card plain-list">
+          @for (scenario of gotThrough(); track $index) {
+            <li><strong>{{ scenario.name }}</strong> ({{ scenario.verdict }}): {{ scenario.trick }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (framing().length > 0) {
+      <section class="stack section">
+        <h2>Framed addresses</h2>
+        <ul class="card plain-list">
+          @for (scenario of framing(); track $index) {
+            <li><strong>{{ scenario.name }}</strong>: {{ framingText(scenario) }}</li>
+          }
+        </ul>
+      </section>
+    }
+  }
+</div>

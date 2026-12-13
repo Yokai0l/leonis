@@ -1,0 +1,82 @@
+.intro,
+.messages,
+.section {
+  gap: var(--space-2);
+}
+
+.messages app-error-banner:empty {
+  display: none;
+}
+
+/* The line that says what the page is waiting for. It keeps its height when empty, so nothing jumps. */
+.status {
+  min-height: 1.45em;
+  font-weight: 600;
+}
+
+.summary {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* The scenario names are row headings: bold would shout in a table of 23 rows. */
+tbody th {
+  font-weight: 600;
+}
+
+/* A verdict: the word in a colour of its own. The pairs are those of styles.css. */
+.verdict {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.caught {
+  background: var(--color-good-surface);
+  color: var(--color-good-text);
+}
+
+.almost {
+  background: var(--color-medium-surface);
+  color: var(--color-medium-text);
+}
+
+.missed {
+  background: var(--color-critical-surface);
+  color: var(--color-critical-text);
+}
+
+/* What the three verdicts mean: the word on the left, the meaning next to it. */
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.legend div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.legend dd {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.plain-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  list-style: none;
+}

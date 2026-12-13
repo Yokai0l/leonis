@@ -1,0 +1,38 @@
+
+=== SOC ANALYSIS REPORT ===
+
+Input: 36 lines read, 36 login events
+Flagged: 4 source IPs, 0 accounts | CRITICAL 1, HIGH 2, MEDIUM 1 | almost flagged: 3
+
+IP: 185.10.10.10 (external)
+Max Severity: CRITICAL
+  - [CRITICAL] IOC Match: Address is on the IOC list (entry 185.10.10.10): 6 login events, 1 successful; hosts: win01
+      evidence: lines 7, 10-11, 13-15 (2026-07-10 22:11:03 to 2026-07-10 22:11:25)
+  - [CRITICAL] Suspicious Login Success (T1078): Login as 'admin' on host 'win01' succeeded after 5 failed logins from this source within 5 minutes (5 against this account; 1 username and 1 host tried)
+      evidence: lines 7, 10-11, 13-15 (2026-07-10 22:11:03 to 2026-07-10 22:11:25)
+  - [HIGH] Brute Force (T1110.001): 5 failed logins against user 'admin' on host 'win01' within 5 minutes
+      evidence: lines 7, 10-11, 13-14 (2026-07-10 22:11:03 to 2026-07-10 22:11:20)
+----------------------------------------
+IP: 45.33.32.156 (external)
+Max Severity: HIGH
+  - [HIGH] IOC Match: Address is on the IOC list (entry 45.33.32.156): 2 login events, 0 successful; hosts: db01, web01
+      evidence: lines 24-25 (2026-07-10 22:12:20 to 2026-07-10 22:12:26)
+----------------------------------------
+IP: 192.168.1.99 (internal)
+Max Severity: HIGH
+  - [HIGH] Password Spraying (T1110.003): Tried 4 usernames on 1 host within 5 minutes: finance1, finance2, finance3, finance4
+      evidence: lines 27, 29-30, 32 (2026-07-10 22:12:42 to 2026-07-10 22:12:54)
+----------------------------------------
+IP: 91.22.33.44 (external)
+Max Severity: MEDIUM
+  - [MEDIUM] Password Spraying (T1110.003): Tried 4 usernames on 1 host within 5 minutes: user2, user3, user4, user5
+      evidence: lines 17, 19-20, 22 (2026-07-10 22:12:01 to 2026-07-10 22:12:12)
+----------------------------------------
+
+=== ALMOST FLAGGED ===
+  - Suspicious Login Success, 192.168.1.25: 2 of 3 failed logins, then a login as 'developer' on host 'win01'
+      evidence: lines 5-6, 9 (2026-07-10 22:10:41 to 2026-07-10 22:11:08)
+  - Password Spraying, 45.33.32.156: 2 of 3 usernames tried within 5 minutes: oracle, root
+      evidence: lines 24-25 (2026-07-10 22:12:20 to 2026-07-10 22:12:26)
+  - Multi-Host Targeting, 45.33.32.156: 2 of 3 hosts with failed logins within 5 minutes: db01, web01
+      evidence: lines 24-25 (2026-07-10 22:12:20 to 2026-07-10 22:12:26)

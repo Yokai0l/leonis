@@ -1,0 +1,98 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+}
+
+figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+}
+
+/* The command-line flag behind the name of the rule, a little smaller than the name. */
+.flag-of-rule {
+  font-size: 0.8125rem;
+}
+
+/* The names of the two rows of numbers on the left, the bars next to them. */
+.rows {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+/* The bars stand next to each other. Those that do not fit go on in a second
+   row: so every threshold is in sight, the current one included, and nothing
+   has to be scrolled sideways. (A box that scrolls would hide the columns at
+   its end, and with them, for some sweeps, the current threshold.) */
+.bars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3) 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One threshold: the number flagged, the bar, the threshold, under each other. */
+.column {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  min-width: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* The room a bar can grow into. The bar stands on its bottom edge. */
+.track {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 3.5rem;
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+/* The column of the two names. It has the parts of a column of bars, and so
+   their height; its track is only room, without the line a bar stands on. */
+.names {
+  align-items: flex-start;
+  min-width: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-text);
+}
+
+.names .track {
+  border-bottom-color: transparent;
+}
+
+.bar {
+  width: 100%;
+  background: var(--color-bar);
+}
+
+.current .bar {
+  background: var(--color-accent);
+}
+
+.current .threshold,
+.current .flagged {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* The note under a chart that shows only a part of a long sweep, with its button. */
+.cut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8125rem;
+}

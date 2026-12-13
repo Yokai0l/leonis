@@ -1,0 +1,16 @@
+# exported from the lab bastion; several lines are not login events
+Jul 10 09:00:01 bastion sshd[2001]: Server listening on 0.0.0.0 port 22.
+Jul 10 09:00:05 bastion sshd[2002]: Failed password for root from 203.0.113.50 port 40001 ssh2
+Jul 10 09:00:09 bastion sshd[2003]: Failed password for invalid user admin from 203.0.113.50 port 40002 ssh2
+Jul 10 09:00:10 bastion sshd[2003]: Connection closed by 203.0.113.50 port 40002 [preauth]
+
+Jul 10 09:00:13 bastion sshd[2004]: Failed password for invalid user test from 203.0.113.50 port 40003 ssh2
+Jul 10 09:00:20 bastion CRON[2010]: pam_unix(cron:session): session opened for user root by (uid=0)
+    Jul 10 09:01:00 bastion sshd[2020]: Accepted password for deploy from 10.20.30.40 port 40100 ssh2
+{"EventID": 4625, "IpAddress": "198.51.100.23", "TargetUserName": "svc_backup", "TimeCreated": "2026-07-10T09:02:00", "Computer": "fs01"}
+{"EventID": 4634, "IpAddress": "198.51.100.23", "TargetUserName": "svc_backup", "TimeCreated": "2026-07-10T09:02:05", "Computer": "fs01"}
+{"EventID": 4624, "IpAddress": "198.51.100.23", "TargetUserName": "svc_backup", "TimeCreated": "2026-07-10T09:02:30", "Computer": "dc01"}
+
+timestamp,host,user,source_ip,result
+["this", "is", "JSON", "but", "not", "an", "event"]
+this line is plain text

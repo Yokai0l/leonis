@@ -1,0 +1,126 @@
+{
+    "summary": {
+        "total_flagged_ips": 2,
+        "total_flagged_accounts": 0,
+        "total_near_misses": 0,
+        "findings_by_severity": {
+            "CRITICAL": 1,
+            "HIGH": 1,
+            "MEDIUM": 1
+        }
+    },
+    "input": {
+        "unit": "line",
+        "read": 14,
+        "events": 6,
+        "web_requests": 0,
+        "not_recognised": 7,
+        "ioc_rejected": [
+            "bad-host.example",
+            "203.0.113.999"
+        ]
+    },
+    "thresholds": {
+        "bf_threshold": 5,
+        "spray_threshold": 3,
+        "success_after_fail_threshold": 3,
+        "time_window_minutes": 5,
+        "multi_host_threshold": 3,
+        "distributed_threshold": 5,
+        "slow_threshold": 20,
+        "slow_window_hours": 24,
+        "near_miss_margin": 1,
+        "web_login_threshold": 5,
+        "web_scan_threshold": 15
+    },
+    "results": {
+        "203.0.113.50": {
+            "ip_context": "external",
+            "max_severity": "HIGH",
+            "findings": [
+                {
+                    "type": "IOC Match",
+                    "severity": "HIGH",
+                    "details": "Address is on the IOC list (entry 203.0.113.50): 3 login events, 0 successful; hosts: bastion",
+                    "mitre": null,
+                    "hosts": [
+                        "bastion"
+                    ],
+                    "users": [
+                        "admin",
+                        "root",
+                        "test"
+                    ],
+                    "count": 3,
+                    "first_seen": "2026-07-10T09:00:05",
+                    "last_seen": "2026-07-10T09:00:13",
+                    "evidence": [
+                        3,
+                        4,
+                        7
+                    ],
+                    "evidence_total": 3
+                },
+                {
+                    "type": "Password Spraying",
+                    "severity": "MEDIUM",
+                    "details": "Tried 3 usernames on 1 host within 5 minutes: admin, root, test; 2 of them do not exist",
+                    "mitre": {
+                        "id": "T1110.003",
+                        "name": "Brute Force: Password Spraying"
+                    },
+                    "hosts": [
+                        "bastion"
+                    ],
+                    "users": [
+                        "admin",
+                        "root",
+                        "test"
+                    ],
+                    "count": 3,
+                    "first_seen": "2026-07-10T09:00:05",
+                    "last_seen": "2026-07-10T09:00:13",
+                    "evidence": [
+                        3,
+                        4,
+                        7
+                    ],
+                    "evidence_total": 3,
+                    "invalid_users": [
+                        "admin",
+                        "test"
+                    ]
+                }
+            ]
+        },
+        "198.51.100.23": {
+            "ip_context": "external",
+            "max_severity": "CRITICAL",
+            "findings": [
+                {
+                    "type": "IOC Match",
+                    "severity": "CRITICAL",
+                    "details": "Address is on the IOC list (entry 198.51.100.0/24): 2 login events, 1 successful; hosts: dc01, fs01",
+                    "mitre": null,
+                    "hosts": [
+                        "dc01",
+                        "fs01"
+                    ],
+                    "users": [
+                        "svc_backup"
+                    ],
+                    "count": 2,
+                    "first_seen": "2026-07-10T09:02:00",
+                    "last_seen": "2026-07-10T09:02:30",
+                    "evidence": [
+                        10,
+                        12
+                    ],
+                    "evidence_total": 2
+                }
+            ]
+        }
+    },
+    "account_results": {},
+    "near_misses": []
+}

@@ -1,0 +1,22 @@
+/* The element itself is a box that its place on the page gives a width; the drawing fills it. */
+:host {
+  display: block;
+}
+
+.large-name {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The letters: filled, in the colour of the text around them. */
+.blocks {
+  fill: currentColor;
+}
+
+/* Their shadow: thin lines in the same colour. */
+.lines {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.09;
+}

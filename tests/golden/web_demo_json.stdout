@@ -1,0 +1,644 @@
+{
+    "summary": {
+        "total_flagged_ips": 5,
+        "total_flagged_accounts": 0,
+        "total_near_misses": 1,
+        "findings_by_severity": {
+            "CRITICAL": 0,
+            "HIGH": 5,
+            "MEDIUM": 3
+        }
+    },
+    "input": {
+        "unit": "line",
+        "read": 102,
+        "events": 0,
+        "web_requests": 102,
+        "not_recognised": 0,
+        "ioc_rejected": []
+    },
+    "thresholds": {
+        "bf_threshold": 5,
+        "spray_threshold": 3,
+        "success_after_fail_threshold": 3,
+        "time_window_minutes": 5,
+        "multi_host_threshold": 3,
+        "distributed_threshold": 5,
+        "slow_threshold": 20,
+        "slow_window_hours": 24,
+        "near_miss_margin": 1,
+        "web_login_threshold": 5,
+        "web_scan_threshold": 15
+    },
+    "results": {
+        "192.0.2.15": {
+            "ip_context": "external",
+            "max_severity": "HIGH",
+            "findings": [
+                {
+                    "type": "IOC Match",
+                    "severity": "HIGH",
+                    "details": "Address is on the IOC list (entry 192.0.2.0/24): 0 login events, 0 successful; 3 web requests; hosts: web",
+                    "mitre": null,
+                    "hosts": [
+                        "web"
+                    ],
+                    "users": [],
+                    "count": 3,
+                    "first_seen": "2026-12-12T09:20:00",
+                    "last_seen": "2026-12-12T09:21:00",
+                    "evidence": [
+                        25,
+                        26,
+                        27
+                    ],
+                    "evidence_total": 3
+                }
+            ]
+        },
+        "203.0.113.45": {
+            "ip_context": "external",
+            "max_severity": "HIGH",
+            "findings": [
+                {
+                    "type": "Possible Web Login Success",
+                    "severity": "HIGH",
+                    "details": "A post to '/wp-login.php' was answered 302 after 7 answers that look like failed logins within 5 minutes: the login may have succeeded (inferred from status codes, the log cannot confirm it)",
+                    "mitre": {
+                        "id": "T1078",
+                        "name": "Valid Accounts"
+                    },
+                    "hosts": [
+                        "web"
+                    ],
+                    "users": [],
+                    "count": 7,
+                    "first_seen": "2026-12-12T09:50:10",
+                    "last_seen": "2026-12-12T09:51:40",
+                    "evidence": [
+                        47,
+                        48,
+                        49,
+                        50,
+                        51,
+                        52,
+                        53,
+                        54
+                    ],
+                    "evidence_total": 8
+                },
+                {
+                    "type": "Web Login Brute Force",
+                    "severity": "HIGH",
+                    "details": "7 posts to '/wp-login.php' answered like failed logins (status 200) within 5 minutes",
+                    "mitre": {
+                        "id": "T1110",
+                        "name": "Brute Force"
+                    },
+                    "hosts": [
+                        "web"
+                    ],
+                    "users": [],
+                    "count": 7,
+                    "first_seen": "2026-12-12T09:50:10",
+                    "last_seen": "2026-12-12T09:51:22",
+                    "evidence": [
+                        47,
+                        48,
+                        49,
+                        50,
+                        51,
+                        52,
+                        53
+                    ],
+                    "evidence_total": 7,
+                    "path": "/wp-login.php",
+                    "statuses": {
+                        "200": 7
+                    }
+                }
+            ]
+        },
+        "198.51.100.77": {
+            "ip_context": "external",
+            "max_severity": "HIGH",
+            "findings": [
+                {
+                    "type": "Web Login Brute Force",
+                    "severity": "HIGH",
+                    "details": "9 posts to '/xmlrpc.php' within 5 minutes; one post can carry many password guesses",
+                    "mitre": {
+                        "id": "T1110",
+                        "name": "Brute Force"
+                    },
+                    "hosts": [
+                        "web"
+                    ],
+                    "users": [],
+                    "count": 9,
+                    "first_seen": "2026-12-12T10:10:00",
+                    "last_seen": "2026-12-12T10:10:40",
+                    "evidence": [
+                        61,
+                        62,
+                        63,
+                        64,
+                        65,
+                        66,
+                        67,
+                        68,
+                        69
+                    ],
+                    "evidence_total": 9,
+                    "path": "/xmlrpc.php",
+                    "statuses": {
+                        "200": 9
+                    }
+                }
+            ]
+        },
+        "203.0.113.99": {
+            "ip_context": "external",
+            "max_severity": "MEDIUM",
+            "findings": [
+                {
+                    "type": "Sensitive File Request",
+                    "severity": "MEDIUM",
+                    "details": "Requested 1 sensitive path (/.env); none was answered 200",
+                    "mitre": {
+                        "id": "T1595.003",
+                        "name": "Active Scanning: Wordlist Scanning"
+                    },
+                    "hosts": [
+                        "web"
+                    ],
+                    "users": [],
+                    "count": 1,
+                    "first_seen": "2026-12-12T10:20:27",
+                    "last_seen": "2026-12-12T10:20:27",
+                    "evidence": [
+                        79
+                    ],
+                    "evidence_total": 1,
+                    "paths": [
+                        "/.env"
+                    ],
+                    "answered_200": []
+                },
+                {
+                    "type": "Web Scanning",
+                    "severity": "MEDIUM",
+                    "details": "20 different paths answered 'not found', 'forbidden' or 'bad request' within 5 minutes, for example: /admin/, /administrator/, /phpmyadmin/, /pma/, /cgi-bin/test.cgi",
+                    "mitre": {
+                        "id": "T1595.003",
+                        "name": "Active Scanning: Wordlist Scanning"
+                    },
+                    "hosts": [
+                        "web"
+                    ],
+                    "users": [],
+                    "count": 20,
+                    "first_seen": "2026-12-12T10:20:00",
+                    "last_seen": "2026-12-12T10:20:57",
+                    "evidence": [
+                        70,
+                        71,
+                        72,
+                        73,
+                        74,
+                        75,
+                        76,
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        84,
+                        85,
+                        86,
+                        87,
+                        88,
+                        89
+                    ],
+                    "evidence_total": 20,
+                    "sample_paths": [
+                        "/admin/",
+                        "/administrator/",
+                        "/phpmyadmin/",
+                        "/pma/",
+                        "/cgi-bin/test.cgi",
+                        "/old/",
+                        "/test/",
+                        "/dev/",
+                        "/backup/",
+                        "/.env"
+                    ],
+                    "statuses": {
+                        "404": 20
+                    }
+                },
+                {
+                    "type": "Scanner Tool Seen",
+                    "severity": "MEDIUM",
+                    "details": "User agent names a scanning tool (nikto) on 21 requests",
+                    "mitre": {
+                        "id": "T1595.002",
+                        "name": "Active Scanning: Vulnerability Scanning"
+                    },
+                    "hosts": [
+                        "web"
+                    ],
+                    "users": [],
+                    "count": 21,
+                    "first_seen": "2026-12-12T10:20:00",
+                    "last_seen": "2026-12-12T10:21:00",
+                    "evidence": [
+                        70,
+                        71,
+                        72,
+                        73,
+                        74,
+                        75,
+                        76,
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        84,
+                        85,
+                        86,
+                        87,
+                        88,
+                        89,
+                        90
+                    ],
+                    "evidence_total": 21,
+                    "tools": [
+                        "nikto"
+                    ]
+                }
+            ]
+        },
+        "198.51.100.150": {
+            "ip_context": "external",
+            "max_severity": "HIGH",
+            "findings": [
+                {
+                    "type": "Sensitive File Request",
+                    "severity": "HIGH",
+                    "details": "Requested 2 sensitive paths (/.git/HEAD, /.git/config); 1 answered 200: /.git/config",
+                    "mitre": {
+                        "id": "T1595.003",
+                        "name": "Active Scanning: Wordlist Scanning"
+                    },
+                    "hosts": [
+                        "web"
+                    ],
+                    "users": [],
+                    "count": 2,
+                    "first_seen": "2026-12-12T10:35:00",
+                    "last_seen": "2026-12-12T10:35:02",
+                    "evidence": [
+                        95,
+                        96
+                    ],
+                    "evidence_total": 2,
+                    "paths": [
+                        "/.git/HEAD",
+                        "/.git/config"
+                    ],
+                    "answered_200": [
+                        "/.git/config"
+                    ]
+                }
+            ]
+        }
+    },
+    "account_results": {},
+    "near_misses": [
+        {
+            "type": "Web Login Brute Force",
+            "subject": "198.51.100.61",
+            "subject_kind": "ip",
+            "count": 4,
+            "threshold": 5,
+            "hosts": [
+                "web"
+            ],
+            "users": [],
+            "details": "4 of 5 posts to '/wp-login.php' answered like failed logins within 5 minutes",
+            "first_seen": "2026-12-12T10:00:00",
+            "last_seen": "2026-12-12T10:01:00",
+            "evidence": [
+                57,
+                58,
+                59,
+                60
+            ],
+            "evidence_total": 4
+        }
+    ],
+    "sweep": {
+        "Brute Force": {
+            "flag": "--bf-threshold",
+            "current": 5,
+            "steps": [
+                {
+                    "threshold": 1,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 2,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 3,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 4,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 5,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 6,
+                    "flagged": 0
+                }
+            ]
+        },
+        "Password Spraying": {
+            "flag": "--spray-threshold",
+            "current": 3,
+            "steps": [
+                {
+                    "threshold": 1,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 2,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 3,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 4,
+                    "flagged": 0
+                }
+            ]
+        },
+        "Multi-Host Targeting": {
+            "flag": "--multi-host-threshold",
+            "current": 3,
+            "steps": [
+                {
+                    "threshold": 1,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 2,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 3,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 4,
+                    "flagged": 0
+                }
+            ]
+        },
+        "Suspicious Login Success": {
+            "flag": "--success-after-fail-threshold",
+            "current": 3,
+            "steps": [
+                {
+                    "threshold": 1,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 2,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 3,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 4,
+                    "flagged": 0
+                }
+            ]
+        },
+        "Distributed Brute Force": {
+            "flag": "--distributed-threshold",
+            "current": 5,
+            "steps": [
+                {
+                    "threshold": 2,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 3,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 4,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 5,
+                    "flagged": 0
+                },
+                {
+                    "threshold": 6,
+                    "flagged": 0
+                }
+            ]
+        },
+        "Web Login Brute Force": {
+            "flag": "--web-login-threshold",
+            "current": 5,
+            "steps": [
+                {
+                    "threshold": 1,
+                    "flagged": 3
+                },
+                {
+                    "threshold": 2,
+                    "flagged": 3
+                },
+                {
+                    "threshold": 3,
+                    "flagged": 3
+                },
+                {
+                    "threshold": 4,
+                    "flagged": 3
+                },
+                {
+                    "threshold": 5,
+                    "flagged": 2
+                },
+                {
+                    "threshold": 6,
+                    "flagged": 2
+                },
+                {
+                    "threshold": 7,
+                    "flagged": 2
+                },
+                {
+                    "threshold": 8,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 9,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 10,
+                    "flagged": 0
+                }
+            ]
+        },
+        "Web Scanning": {
+            "flag": "--web-scan-threshold",
+            "current": 15,
+            "steps": [
+                {
+                    "threshold": 1,
+                    "flagged": 4
+                },
+                {
+                    "threshold": 2,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 3,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 4,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 5,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 6,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 7,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 8,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 9,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 10,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 11,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 12,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 13,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 14,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 15,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 16,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 17,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 18,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 19,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 20,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 21,
+                    "flagged": 0
+                }
+            ]
+        },
+        "Possible Web Login Success": {
+            "flag": "--success-after-fail-threshold",
+            "current": 3,
+            "steps": [
+                {
+                    "threshold": 1,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 2,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 3,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 4,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 5,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 6,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 7,
+                    "flagged": 1
+                },
+                {
+                    "threshold": 8,
+                    "flagged": 0
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,13 @@
+# What the API needs. The command line (src/main.py) needs none of it.
+# Install into a virtual environment, from the leonis/ folder:
+#     python3 -m venv .venv && .venv/bin/python -m pip install -r api/requirements.txt
+
+# The web framework, the server that runs it, and the reader for uploaded forms.
+fastapi==0.168.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+# FastAPI is built on Starlette and brings it along. Pinned too: the tests pin limits and messages of its form reader.
+starlette==1.10.0
+
+# For the API's tests only: FastAPI's test client is built on it.
+httpx==0.29.0

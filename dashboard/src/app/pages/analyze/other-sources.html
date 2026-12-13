@@ -1,0 +1,34 @@
+<section class="card stack" aria-labelledby="demo-heading">
+  <h2 id="demo-heading">Try a demo log</h2>
+  <p class="hint">Made-up logs that come with the tool, analysed with the default thresholds.</p>
+  <ul class="demos">
+    @for (sample of samples(); track sample.name) {
+      <li>
+        <button type="button" class="button" [disabled]="busy()" (click)="demo.emit(sample)">
+          {{ sample.title }}
+        </button>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="card stack" aria-labelledby="saved-heading">
+  <h2 id="saved-heading">Open a saved report</h2>
+  <p class="hint">
+    A JSON file that the command line wrote with <span class="flag">--output</span> or
+    <span class="flag">--json</span>. It is shown without the API.
+  </p>
+  <div>
+    <button type="button" class="button" (click)="picker.click()">Choose a report file</button>
+  </div>
+  <!-- The browser's own file field, hidden; the button above opens it. -->
+  <input
+    #picker
+    type="file"
+    hidden
+    tabindex="-1"
+    accept=".json,application/json"
+    aria-labelledby="saved-heading"
+    (change)="onPicked(picker)"
+  />
+</section>

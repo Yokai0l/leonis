@@ -1,0 +1,63 @@
+/* A line in the colour of the highest severity down the left side. The word is in the header as well. */
+.subject {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-left-width: 4px;
+}
+
+.is-critical {
+  border-left-color: var(--color-critical-text);
+}
+
+.is-high {
+  border-left-color: var(--color-high-text);
+}
+
+.is-medium {
+  border-left-color: var(--color-medium-text);
+}
+
+/* The name on the left, the highest severity pushed to the right; they wrap on a narrow screen. */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+.context {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.max {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  font-size: 0.8125rem;
+}
+
+.findings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A quiet line between two findings of one card. */
+.findings li + li {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}

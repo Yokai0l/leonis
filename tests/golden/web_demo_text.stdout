@@ -1,0 +1,76 @@
+
+=== SOC ANALYSIS REPORT ===
+
+Input: 102 lines read, 102 web requests
+Flagged: 5 source IPs, 0 accounts | CRITICAL 0, HIGH 4, MEDIUM 1 | almost flagged: 1
+
+IP: 192.0.2.15 (external)
+Max Severity: HIGH
+  - [HIGH] IOC Match: Address is on the IOC list (entry 192.0.2.0/24): 0 login events, 0 successful; 3 web requests; hosts: web
+      evidence: lines 25-27 (2026-12-12 09:20:00 to 2026-12-12 09:21:00)
+----------------------------------------
+IP: 198.51.100.77 (external)
+Max Severity: HIGH
+  - [HIGH] Web Login Brute Force (T1110): 9 posts to '/xmlrpc.php' within 5 minutes; one post can carry many password guesses
+      evidence: lines 61-69 (2026-12-12 10:10:00 to 2026-12-12 10:10:40)
+----------------------------------------
+IP: 198.51.100.150 (external)
+Max Severity: HIGH
+  - [HIGH] Sensitive File Request (T1595.003): Requested 2 sensitive paths (/.git/HEAD, /.git/config); 1 answered 200: /.git/config
+      evidence: lines 95-96 (2026-12-12 10:35:00 to 2026-12-12 10:35:02)
+----------------------------------------
+IP: 203.0.113.45 (external)
+Max Severity: HIGH
+  - [HIGH] Possible Web Login Success (T1078): A post to '/wp-login.php' was answered 302 after 7 answers that look like failed logins within 5 minutes: the login may have succeeded (inferred from status codes, the log cannot confirm it)
+      evidence: lines 47-54 (2026-12-12 09:50:10 to 2026-12-12 09:51:40)
+  - [HIGH] Web Login Brute Force (T1110): 7 posts to '/wp-login.php' answered like failed logins (status 200) within 5 minutes
+      evidence: lines 47-53 (2026-12-12 09:50:10 to 2026-12-12 09:51:22)
+----------------------------------------
+IP: 203.0.113.99 (external)
+Max Severity: MEDIUM
+  - [MEDIUM] Sensitive File Request (T1595.003): Requested 1 sensitive path (/.env); none was answered 200
+      evidence: line 79 (2026-12-12 10:20:27)
+  - [MEDIUM] Web Scanning (T1595.003): 20 different paths answered 'not found', 'forbidden' or 'bad request' within 5 minutes, for example: /admin/, /administrator/, /phpmyadmin/, /pma/, /cgi-bin/test.cgi
+      evidence: lines 70-89 (2026-12-12 10:20:00 to 2026-12-12 10:20:57)
+  - [MEDIUM] Scanner Tool Seen (T1595.002): User agent names a scanning tool (nikto) on 21 requests
+      evidence: lines 70-90 (2026-12-12 10:20:00 to 2026-12-12 10:21:00)
+----------------------------------------
+
+=== ALMOST FLAGGED ===
+  - Web Login Brute Force, 198.51.100.61: 4 of 5 posts to '/wp-login.php' answered like failed logins within 5 minutes
+      evidence: lines 57-60 (2026-12-12 10:00:00 to 2026-12-12 10:01:00)
+
+=== THRESHOLD SWEEP ===
+How many sources (or accounts) each rule would flag at other thresholds, same time window. * marks the current setting.
+
+Brute Force (--bf-threshold)
+  threshold    1    2    3    4   5*    6
+  flagged      0    0    0    0    0    0
+
+Password Spraying (--spray-threshold)
+  threshold    1    2   3*    4
+  flagged      0    0    0    0
+
+Multi-Host Targeting (--multi-host-threshold)
+  threshold    1    2   3*    4
+  flagged      0    0    0    0
+
+Suspicious Login Success (--success-after-fail-threshold)
+  threshold    1    2   3*    4
+  flagged      0    0    0    0
+
+Distributed Brute Force (--distributed-threshold)
+  threshold    2    3    4   5*    6
+  flagged      0    0    0    0    0
+
+Web Login Brute Force (--web-login-threshold)
+  threshold    1    2    3    4   5*    6    7    8    9   10
+  flagged      3    3    3    3    2    2    2    1    1    0
+
+Web Scanning (--web-scan-threshold)
+  threshold    9   10   11   12   13   14  15*   16   17   18   19   20
+  flagged      1    1    1    1    1    1    1    1    1    1    1    1
+
+Possible Web Login Success (--success-after-fail-threshold)
+  threshold    1    2   3*    4    5    6    7    8
+  flagged      1    1    1    1    1    1    1    0

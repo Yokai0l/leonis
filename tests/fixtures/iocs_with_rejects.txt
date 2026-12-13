@@ -1,0 +1,7 @@
+203.0.113.50
+# a comment line: skipped without a message
+198.51.100.0/24
+
+bad-host.example
+	192.0.2.77   # a comment behind an entry
+203.0.113.999

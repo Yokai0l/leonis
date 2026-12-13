@@ -1,0 +1,28 @@
+/* The colours are the pairs named in styles.css: each text colour on its own background. */
+.badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  background: var(--color-sunken);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.critical {
+  background: var(--color-critical-surface);
+  color: var(--color-critical-text);
+}
+
+.high {
+  background: var(--color-high-surface);
+  color: var(--color-high-text);
+}
+
+.medium {
+  background: var(--color-medium-surface);
+  color: var(--color-medium-text);
+}

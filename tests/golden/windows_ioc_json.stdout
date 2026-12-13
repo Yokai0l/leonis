@@ -1,0 +1,290 @@
+{
+    "summary": {
+        "total_flagged_ips": 4,
+        "total_flagged_accounts": 0,
+        "total_near_misses": 3,
+        "findings_by_severity": {
+            "CRITICAL": 2,
+            "HIGH": 3,
+            "MEDIUM": 1
+        }
+    },
+    "input": {
+        "unit": "line",
+        "read": 36,
+        "events": 36,
+        "web_requests": 0,
+        "not_recognised": 0,
+        "ioc_rejected": []
+    },
+    "thresholds": {
+        "bf_threshold": 5,
+        "spray_threshold": 3,
+        "success_after_fail_threshold": 3,
+        "time_window_minutes": 5,
+        "multi_host_threshold": 3,
+        "distributed_threshold": 5,
+        "slow_threshold": 20,
+        "slow_window_hours": 24,
+        "near_miss_margin": 1,
+        "web_login_threshold": 5,
+        "web_scan_threshold": 15
+    },
+    "results": {
+        "185.10.10.10": {
+            "ip_context": "external",
+            "max_severity": "CRITICAL",
+            "findings": [
+                {
+                    "type": "IOC Match",
+                    "severity": "CRITICAL",
+                    "details": "Address is on the IOC list (entry 185.10.10.10): 6 login events, 1 successful; hosts: win01",
+                    "mitre": null,
+                    "hosts": [
+                        "win01"
+                    ],
+                    "users": [
+                        "admin"
+                    ],
+                    "count": 6,
+                    "first_seen": "2026-07-10T22:11:03",
+                    "last_seen": "2026-07-10T22:11:25",
+                    "evidence": [
+                        7,
+                        10,
+                        11,
+                        13,
+                        14,
+                        15
+                    ],
+                    "evidence_total": 6
+                },
+                {
+                    "type": "Suspicious Login Success",
+                    "severity": "CRITICAL",
+                    "details": "Login as 'admin' on host 'win01' succeeded after 5 failed logins from this source within 5 minutes (5 against this account; 1 username and 1 host tried)",
+                    "mitre": {
+                        "id": "T1078",
+                        "name": "Valid Accounts"
+                    },
+                    "hosts": [
+                        "win01"
+                    ],
+                    "users": [
+                        "admin"
+                    ],
+                    "count": 5,
+                    "first_seen": "2026-07-10T22:11:03",
+                    "last_seen": "2026-07-10T22:11:25",
+                    "evidence": [
+                        7,
+                        10,
+                        11,
+                        13,
+                        14,
+                        15
+                    ],
+                    "evidence_total": 6,
+                    "failures_before": 5,
+                    "usernames_tried": 1,
+                    "hosts_tried": 1
+                },
+                {
+                    "type": "Brute Force",
+                    "severity": "HIGH",
+                    "details": "5 failed logins against user 'admin' on host 'win01' within 5 minutes",
+                    "mitre": {
+                        "id": "T1110.001",
+                        "name": "Brute Force: Password Guessing"
+                    },
+                    "hosts": [
+                        "win01"
+                    ],
+                    "users": [
+                        "admin"
+                    ],
+                    "count": 5,
+                    "first_seen": "2026-07-10T22:11:03",
+                    "last_seen": "2026-07-10T22:11:20",
+                    "evidence": [
+                        7,
+                        10,
+                        11,
+                        13,
+                        14
+                    ],
+                    "evidence_total": 5
+                }
+            ]
+        },
+        "91.22.33.44": {
+            "ip_context": "external",
+            "max_severity": "MEDIUM",
+            "findings": [
+                {
+                    "type": "Password Spraying",
+                    "severity": "MEDIUM",
+                    "details": "Tried 4 usernames on 1 host within 5 minutes: user2, user3, user4, user5",
+                    "mitre": {
+                        "id": "T1110.003",
+                        "name": "Brute Force: Password Spraying"
+                    },
+                    "hosts": [
+                        "win01"
+                    ],
+                    "users": [
+                        "user2",
+                        "user3",
+                        "user4",
+                        "user5"
+                    ],
+                    "count": 4,
+                    "first_seen": "2026-07-10T22:12:01",
+                    "last_seen": "2026-07-10T22:12:12",
+                    "evidence": [
+                        17,
+                        19,
+                        20,
+                        22
+                    ],
+                    "evidence_total": 4,
+                    "invalid_users": []
+                }
+            ]
+        },
+        "45.33.32.156": {
+            "ip_context": "external",
+            "max_severity": "HIGH",
+            "findings": [
+                {
+                    "type": "IOC Match",
+                    "severity": "HIGH",
+                    "details": "Address is on the IOC list (entry 45.33.32.156): 2 login events, 0 successful; hosts: db01, web01",
+                    "mitre": null,
+                    "hosts": [
+                        "db01",
+                        "web01"
+                    ],
+                    "users": [
+                        "oracle",
+                        "root"
+                    ],
+                    "count": 2,
+                    "first_seen": "2026-07-10T22:12:20",
+                    "last_seen": "2026-07-10T22:12:26",
+                    "evidence": [
+                        24,
+                        25
+                    ],
+                    "evidence_total": 2
+                }
+            ]
+        },
+        "192.168.1.99": {
+            "ip_context": "internal",
+            "max_severity": "HIGH",
+            "findings": [
+                {
+                    "type": "Password Spraying",
+                    "severity": "HIGH",
+                    "details": "Tried 4 usernames on 1 host within 5 minutes: finance1, finance2, finance3, finance4",
+                    "mitre": {
+                        "id": "T1110.003",
+                        "name": "Brute Force: Password Spraying"
+                    },
+                    "hosts": [
+                        "win01"
+                    ],
+                    "users": [
+                        "finance1",
+                        "finance2",
+                        "finance3",
+                        "finance4"
+                    ],
+                    "count": 4,
+                    "first_seen": "2026-07-10T22:12:42",
+                    "last_seen": "2026-07-10T22:12:54",
+                    "evidence": [
+                        27,
+                        29,
+                        30,
+                        32
+                    ],
+                    "evidence_total": 4,
+                    "invalid_users": []
+                }
+            ]
+        }
+    },
+    "account_results": {},
+    "near_misses": [
+        {
+            "type": "Suspicious Login Success",
+            "subject": "192.168.1.25",
+            "subject_kind": "ip",
+            "count": 2,
+            "threshold": 3,
+            "hosts": [
+                "win01"
+            ],
+            "users": [
+                "developer"
+            ],
+            "details": "2 of 3 failed logins, then a login as 'developer' on host 'win01'",
+            "first_seen": "2026-07-10T22:10:41",
+            "last_seen": "2026-07-10T22:11:08",
+            "evidence": [
+                5,
+                6,
+                9
+            ],
+            "evidence_total": 3
+        },
+        {
+            "type": "Password Spraying",
+            "subject": "45.33.32.156",
+            "subject_kind": "ip",
+            "count": 2,
+            "threshold": 3,
+            "hosts": [
+                "db01",
+                "web01"
+            ],
+            "users": [
+                "oracle",
+                "root"
+            ],
+            "details": "2 of 3 usernames tried within 5 minutes: oracle, root",
+            "first_seen": "2026-07-10T22:12:20",
+            "last_seen": "2026-07-10T22:12:26",
+            "evidence": [
+                24,
+                25
+            ],
+            "evidence_total": 2
+        },
+        {
+            "type": "Multi-Host Targeting",
+            "subject": "45.33.32.156",
+            "subject_kind": "ip",
+            "count": 2,
+            "threshold": 3,
+            "hosts": [
+                "db01",
+                "web01"
+            ],
+            "users": [
+                "oracle",
+                "root"
+            ],
+            "details": "2 of 3 hosts with failed logins within 5 minutes: db01, web01",
+            "first_seen": "2026-07-10T22:12:20",
+            "last_seen": "2026-07-10T22:12:26",
+            "evidence": [
+                24,
+                25
+            ],
+            "evidence_total": 2
+        }
+    ]
+}
